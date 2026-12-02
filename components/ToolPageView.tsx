@@ -92,6 +92,7 @@ export function ToolPageView({
             <h2 id="guide-title" className={styles.h2}>
               {guide.title}
             </h2>
+            {guide.about && <p className={styles.guideAbout}>{guide.about}</p>}
             <div className={styles.guideGrid}>
               <div>
                 <h3 className={styles.h3}>{guide.usedForTitle}</h3>
@@ -127,7 +128,7 @@ export function ToolPageView({
                   ))}
                 </ul>
               </div>
-              <div>
+              {guide.otherSizes.length > 0 && <div>
                 <h3 className={styles.h3}>Other sizes</h3>
                 <div className={styles.sizeChips}>
                   {guide.otherSizes.map((o) => (
@@ -136,7 +137,7 @@ export function ToolPageView({
                     </Link>
                   ))}
                 </div>
-              </div>
+              </div>}
             </div>
           </section>
         )}

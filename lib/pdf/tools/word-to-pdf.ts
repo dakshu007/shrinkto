@@ -53,7 +53,7 @@ async function htmlElementToPdf(el: HTMLElement, landscape = false): Promise<Blo
 }
 
 export const def: ToolModule = {
-  accept: ".doc,.docx",
+  accept: ".docx",
   multiple: false,
   cta: "Convert to PDF",
   note: "Word documents are converted in your browser - formatting is preserved on a best-effort basis.",

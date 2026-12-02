@@ -70,7 +70,7 @@ export const post: BlogPost = {
     { type: "p", text: "A note on limits of a different kind: browser tools are bounded by your device's memory, so a very large file can be slow on an older phone. iLovePDF Premium's 4 GB per task and desktop app are a real advantage for heavy files, and its OCR-to-Office conversions are something ShrinkTo does not offer. ShrinkTo's PDF to Word rebuilds the text as paragraphs without the original layout." },
     { type: "p", text: "Comparing services? Our guide to [Smallpdf's free limits](/blog/smallpdf-free-limits-2026) covers the other big name, which sets a daily limit rather than per-task caps." },
     { type: "h2", text: "Compress Images Before They Hit a Limit" },
-    { type: "p", text: "Image-to-PDF limits are usually about size, and the easiest fix is smaller photos. The ShrinkTo Chrome extension compresses images in a click: right-click any image or pick files, set an exact KB target, and check the before/after comparison. It strips location and camera data and works offline. The free plan includes 5 images a day; Pro is a one-time $1." },
+    { type: "p", text: "Image-to-PDF limits are usually about size, and the easiest fix is smaller photos. The ShrinkTo Chrome extension compresses images in a click: right-click any image or pick files, set an exact KB target, and check the before/after comparison. It strips location and camera data and works offline. The free plan includes 5 images a day; Pro is a one-time $4.99." },
     { type: "cta", title: "Shrink images in one click", text: "Right-click any image in Chrome or pick files, set a KB target, and stay under every upload limit.", href: "/chrome-extension-shrinkto-pro", label: "Get the ShrinkTo Extension" },
   ],
   faqs: [

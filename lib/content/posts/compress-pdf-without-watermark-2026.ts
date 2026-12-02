@@ -74,7 +74,7 @@ export const post: BlogPost = {
     { type: "h2", text: "Why Compress on Your Own Device?" },
     { type: "p", text: "PDFs that need compressing are often the sensitive ones: tax forms, contracts, medical letters and ID scans for applications. Uploading services encrypt transfers and delete files on a schedule, as their pages describe. Processing in the browser avoids the upload entirely, which is the simplest way to know who has a copy of your document." },
     { type: "h2", text: "Compress Images Before They Go Into a PDF" },
-    { type: "p", text: "Many oversized PDFs start as oversized photos. The ShrinkTo Chrome extension compresses images in one click: right-click any image on a page or pick files, set an exact KB target and check the before/after comparison. It strips location and camera data and works offline. The free plan includes 5 images a day; Pro is a one-time $1." },
+    { type: "p", text: "Many oversized PDFs start as oversized photos. The ShrinkTo Chrome extension compresses images in one click: right-click any image on a page or pick files, set an exact KB target and check the before/after comparison. It strips location and camera data and works offline. The free plan includes 5 images a day; Pro is a one-time $4.99." },
     { type: "cta", title: "Shrink photos before they become PDF pages", text: "Right-click any image or pick files in Chrome, set a KB target, and keep your PDFs small from the start.", href: "/chrome-extension-shrinkto-pro", label: "Get the ShrinkTo Extension" },
   ],
   faqs: [

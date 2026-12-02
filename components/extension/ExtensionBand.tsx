@@ -18,7 +18,7 @@ export function ExtensionBand() {
         <ul>
           <li><Check size={18} strokeWidth={2.6} aria-hidden /> Right-click any image on the web: Shrink to 50 KB</li>
           <li><Check size={18} strokeWidth={2.6} aria-hidden /> One-tap presets for exam photos, signatures and passports</li>
-          <li><Check size={18} strokeWidth={2.6} aria-hidden /> Free every day. Pro is $1, once.</li>
+          <li><Check size={18} strokeWidth={2.6} aria-hidden /> Free every day. Pro is $4.99, once.</li>
         </ul>
         <div className={styles.ctas}>
           <a href={CWS_URL} target="_blank" rel="noopener noreferrer" className={styles.primary}>

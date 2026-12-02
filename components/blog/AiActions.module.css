@@ -3,7 +3,6 @@
   background: var(--color-bg);
   border: 1px solid var(--color-border-light);
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-1);
 }
 .title {
   font-size: var(--text-lg);
@@ -35,7 +34,8 @@
   background: #0d0d0d;
 }
 .claude {
-  background: #d97757;
+  background: #faf9f5;
+  border: 1px solid #ece9df;
 }
 .pplx {
   background: #20808d;

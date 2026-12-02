@@ -60,7 +60,7 @@ export const post: BlogPost = {
     { type: "cta", title: "Hit any limit in one step", text: "Choose 20 KB, 50 KB, 100 KB, 200 KB, 500 KB or 1 MB, or type your own target. Free, unlimited and processed in your browser.", href: "/compress-image", label: "Compress to an Exact Size" },
     { type: "h2", text: "Do This Often? Keep the Presets in Your Toolbar" },
     { type: "p", text: "If you regularly upload to forms, email photos or publish images, the ShrinkTo Chrome extension has the targets from this page built in as presets: Exam photo (200×230 px, 20-50 KB), Signature (140×60 px, 10-20 KB), Passport (600×600 px, under 240 KB), Email (max 2048 px, under 1 MB), Website WebP (max 1920 px, 150 KB), Social (1080 px wide, under 500 KB) and YouTube thumbnail (1280×720, under 2 MB). You can also right-click any image on a page and shrink it to a size directly. It runs on your device and works offline." },
-    { type: "cta", title: "Presets for every limit on this page", text: "ShrinkTo for Chrome: pick a preset or type any size. Free for 5 images a day, or $1 once for unlimited.", href: "/chrome-extension-shrinkto-pro", label: "Get the Chrome Extension" },
+    { type: "cta", title: "Presets for every limit on this page", text: "ShrinkTo for Chrome: pick a preset or type any size. Free for 5 images a day, or $4.99 once for unlimited.", href: "/chrome-extension-shrinkto-pro", label: "Get the Chrome Extension" },
   ],
   faqs: [
     { q: "What is the maximum attachment size in Gmail?", a: "At the time of writing, Gmail allows 25 MB of attachments per email. Larger files are added as a Google Drive link instead of a regular attachment." },

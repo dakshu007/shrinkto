@@ -72,7 +72,7 @@ export const post: BlogPost = {
     { type: "h2", text: "Is It Safe to Convert Private PDFs Online?" },
     { type: "p", text: "Reputable services describe how long they keep files, and many delete them after a short time. Still, the safest file is one that never leaves your device. Browser-based tools like ShrinkTo read the PDF with code running in your own tab, render the pages there, and hand the images straight to your downloads folder." },
     { type: "h2", text: "Compress the Images You Already Have" },
-    { type: "p", text: "Once your pages are JPGs, you may need to shrink them again for a portal or a chat app. The ShrinkTo Chrome extension does that in a click: right-click an image on a web page or pick files, set an exact KB target, and check the before/after comparison. It strips location and camera data and works offline. The free plan includes 5 images a day; Pro is a one-time $1." },
+    { type: "p", text: "Once your pages are JPGs, you may need to shrink them again for a portal or a chat app. The ShrinkTo Chrome extension does that in a click: right-click an image on a web page or pick files, set an exact KB target, and check the before/after comparison. It strips location and camera data and works offline. The free plan includes 5 images a day; Pro is a one-time $4.99." },
     { type: "cta", title: "Shrink images right from Chrome", text: "Right-click any image or pick files, type a KB target, and download a smaller JPG in seconds.", href: "/chrome-extension-shrinkto-pro", label: "Get the ShrinkTo Extension" },
   ],
   faqs: [

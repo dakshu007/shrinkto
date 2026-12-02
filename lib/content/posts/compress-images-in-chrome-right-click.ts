@@ -29,7 +29,7 @@ export const post: BlogPost = {
       "The ShrinkTo extension, installed from the [ShrinkTo extension page](/chrome-extension-shrinkto-pro).",
       "Optional: pin ShrinkTo to the toolbar (click the puzzle-piece icon, then the pin) so the popup is one click away.",
     ] },
-    { type: "p", text: "The free plan includes every compression feature for 5 images a day, which covers occasional use. Pro is a $1 one-time payment that removes the limit and adds the extras covered later in this guide." },
+    { type: "p", text: "The free plan includes every compression feature for 5 images a day, which covers occasional use. Pro is a $4.99 one-time payment that removes the limit and adds the extras covered later in this guide." },
     { type: "h2", text: "Step by Step: Compress an Image Without Saving It First" },
     { type: "ol", items: [
       "**Find the image** on any web page. If it is a thumbnail, click it first so the full-size version is showing - you will get a better result from more pixels.",
@@ -64,8 +64,8 @@ export const post: BlogPost = {
     { type: "h3", text: "Screenshot This Page & Shrink It" },
     { type: "p", text: "Sometimes the thing you need is not a single image but what is on screen: a dashboard, a receipt, a chart, an error message. Right-click anywhere on the page and choose **Screenshot this page & shrink it**. ShrinkTo captures the page and compresses the screenshot in the same step, so you skip the usual huge PNG. For more on why screenshots are so large and how to keep them small, see our guide to [reducing screenshot file size](/blog/compress-screenshot-file-size)." },
     { type: "h3", text: "Batch ZIP and Unlimited Images" },
-    { type: "p", text: "Pro also removes the 5-a-day limit, adds batch ZIP downloads in Studio, and works across 3 browsers. It is $1 once, not a subscription." },
-    { type: "cta", title: "Add right-click compression to Chrome", text: "Right-click any image, pick a size, done. On-device, works offline, free for 5 images a day or $1 once for unlimited.", href: "/chrome-extension-shrinkto-pro", label: "Get ShrinkTo for Chrome" },
+    { type: "p", text: "Pro also removes the 5-a-day limit, adds batch ZIP downloads in Studio, and works across 3 browsers. It is $4.99 once, not a subscription." },
+    { type: "cta", title: "Add right-click compression to Chrome", text: "Right-click any image, pick a size, done. On-device, works offline, free for 5 images a day or $4.99 once for unlimited.", href: "/chrome-extension-shrinkto-pro", label: "Get ShrinkTo for Chrome" },
     { type: "h2", text: "When Should You Use Studio Instead?" },
     { type: "p", text: "The right-click sizes are fast, but Studio gives you full control. Open it from the menu or with **Alt+Shift+D** (Alt+Shift+S opens the regular ShrinkTo popup). In Studio you can:" },
     { type: "ul", items: [

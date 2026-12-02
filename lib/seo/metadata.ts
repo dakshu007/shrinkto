@@ -7,8 +7,12 @@ export function metadataFor(path: string): Metadata {
   const canonical = path === "/" ? SITE.url : `${SITE.url}/${path.replace(/^\//, "")}`;
   const ogImageUrl = seo.ogImage ? `${SITE.url}${seo.ogImage}` : `${SITE.url}/opengraph-image`;
 
+  // SEO-map titles already end in "| ShrinkTo"; bypass the layout's
+  // "%s | ShrinkTo" template whenever the title already names the brand.
+  const title = seo.title.includes(SITE.name) ? { absolute: seo.title } : seo.title;
+
   return {
-    title: seo.title,
+    title,
     description: seo.description,
     keywords: [seo.focusKeyword, ...seo.secondaryKeywords],
     authors: [{ name: SITE.author, url: SITE.authorUrl }],

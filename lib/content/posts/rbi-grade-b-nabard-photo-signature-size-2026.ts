@@ -67,7 +67,7 @@ export const post: BlogPost = {
     ] },
     { type: "p", text: "Both notifications say you can edit your application and re-upload an unclear image **before** you submit, so use the preview. After submission, fixing it is much harder. SBI's clerk exam uses the same style of form, and our guide to [why SBI Clerk uploads get rejected](/blog/sbi-clerk-photo-rejected-fixes-2026) covers more fixes." },
     { type: "h2", text: "Is There a Faster Way to Resize All Four Files?" },
-    { type: "p", text: "The ShrinkTo Chrome extension lets you right-click any image or pick files, type an exact KB target, and check sharpness on a before/after slider with zoom. It removes location and camera data from the file and works offline on your device. The free plan covers 5 images a day; Pro is a one-time $1." },
+    { type: "p", text: "The ShrinkTo Chrome extension lets you right-click any image or pick files, type an exact KB target, and check sharpness on a before/after slider with zoom. It removes location and camera data from the file and works offline on your device. The free plan covers 5 images a day; Pro is a one-time $4.99." },
     { type: "cta", title: "Resize bank exam uploads in Chrome", text: "Exact KB targets and a before/after check for your photo, signature, thumb and declaration, all processed on your device.", href: "/chrome-extension-shrinkto-pro", label: "Get the ShrinkTo Extension" },
   ],
   faqs: [

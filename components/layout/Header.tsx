@@ -54,7 +54,7 @@ export function Header() {
           <ProMark size={22} className={styles.promoMark} />
           <span className={styles.promoText}>
             <strong>ShrinkTo for Chrome 3.0</strong>
-            <span className={styles.promoLong}> - exact-KB compression from your toolbar · Pro $1 lifetime</span>
+            <span className={styles.promoLong}> - exact-KB compression from your toolbar · Pro $4.99 lifetime</span>
           </span>
           <ArrowRight size={15} className={styles.promoArrow} aria-hidden />
         </Link>

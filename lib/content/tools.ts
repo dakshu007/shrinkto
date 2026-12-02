@@ -59,7 +59,7 @@ export const TOOLS: Tool[] = [
   { slug: "watermark-image", label: "Watermark Image", description: "Stamp your name or brand on photos, tiled or in a corner.", category: "image", kind: "image", icon: "Stamp", accept: "image/*" },
 
   // ---- Organize PDF ----
-  { slug: "merge-pdf", label: "Merge PDF", description: "Combine multiple PDFs into one, in any order.", category: "organize", kind: "pdf", icon: "Combine", accept: "application/pdf" },
+  { slug: "merge-pdf", label: "Merge PDF", description: "Combine multiple PDFs into one file, in the order you add them.", category: "organize", kind: "pdf", icon: "Combine", accept: "application/pdf" },
   { slug: "split-pdf", label: "Split PDF", description: "Split a PDF by page ranges into separate files.", category: "organize", kind: "pdf", icon: "Scissors", accept: "application/pdf" },
   { slug: "remove-pages", label: "Remove Pages", description: "Delete the pages you don't need.", category: "organize", kind: "pdf", icon: "Trash2", accept: "application/pdf" },
   { slug: "extract-pages", label: "Extract Pages", description: "Pull selected pages into a new PDF.", category: "organize", kind: "pdf", icon: "Copy", accept: "application/pdf" },
@@ -67,16 +67,16 @@ export const TOOLS: Tool[] = [
   { slug: "scan-to-pdf", label: "Scan to PDF", description: "Capture from your camera straight to PDF.", category: "organize", kind: "pdf", icon: "Camera", accept: "image/*" },
 
   // ---- Optimize PDF ----
-  { slug: "compress-pdf", label: "Compress PDF", description: "Reduce PDF size while keeping quality.", category: "optimize", kind: "pdf", icon: "Minimize2", accept: "application/pdf" },
-  { slug: "repair-pdf", label: "Repair PDF", description: "Recover data from damaged PDF files.", category: "optimize", kind: "pdf", icon: "Wrench", accept: "application/pdf" },
+  { slug: "compress-pdf", label: "Compress PDF", description: "Reduce PDF size for email and upload limits.", category: "optimize", kind: "pdf", icon: "Minimize2", accept: "application/pdf" },
+  { slug: "repair-pdf", label: "Repair PDF", description: "Re-save PDFs that other apps refuse to open.", category: "optimize", kind: "pdf", icon: "Wrench", accept: "application/pdf" },
   { slug: "ocr-pdf", label: "OCR PDF", description: "Make scanned PDFs searchable & selectable.", category: "optimize", kind: "pdf", icon: "ScanLine", accept: "application/pdf" },
 
   // ---- Convert to PDF ----
   { slug: "jpg-to-pdf", label: "JPG to PDF", description: "Turn images into a single PDF document.", category: "convert", kind: "pdf", icon: "FileText", accept: "image/*" },
-  { slug: "word-to-pdf", label: "Word to PDF", description: "Convert DOC/DOCX files to PDF.", category: "convert", kind: "pdf", icon: "FileText", accept: ".doc,.docx" },
-  { slug: "powerpoint-to-pdf", label: "PowerPoint to PDF", description: "Convert PPT/PPTX slides to PDF.", category: "convert", kind: "pdf", icon: "FileText", accept: ".ppt,.pptx" },
-  { slug: "excel-to-pdf", label: "Excel to PDF", description: "Convert XLS/XLSX spreadsheets to PDF.", category: "convert", kind: "pdf", icon: "FileText", accept: ".xls,.xlsx" },
-  { slug: "html-to-pdf", label: "HTML to PDF", description: "Convert a web page or HTML to PDF.", category: "convert", kind: "pdf", icon: "FileText", accept: ".html,.htm" },
+  { slug: "word-to-pdf", label: "Word to PDF", description: "Convert DOCX documents to PDF.", category: "convert", kind: "pdf", icon: "FileText", accept: ".docx" },
+  { slug: "powerpoint-to-pdf", label: "PowerPoint to PDF", description: "Turn PPTX slide text and images into a PDF.", category: "convert", kind: "pdf", icon: "FileText", accept: ".pptx" },
+  { slug: "excel-to-pdf", label: "Excel to PDF", description: "Convert XLSX, XLS or CSV spreadsheets to PDF.", category: "convert", kind: "pdf", icon: "FileText", accept: ".xls,.xlsx,.csv" },
+  { slug: "html-to-pdf", label: "HTML to PDF", description: "Convert an HTML file to PDF.", category: "convert", kind: "pdf", icon: "FileText", accept: ".html,.htm" },
 
   // ---- Convert from PDF ----
   { slug: "pdf-to-jpg", label: "PDF to JPG", description: "Convert each PDF page into a JPG image.", category: "convert", kind: "pdf", icon: "Image", accept: "application/pdf" },

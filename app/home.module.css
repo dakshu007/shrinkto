@@ -241,3 +241,12 @@
   color: var(--color-text-tertiary);
   padding-bottom: var(--space-6);
 }
+
+.videoSection {
+  padding-top: var(--space-6);
+}
+.video {
+  width: 100%;
+  max-width: 880px;
+  margin-inline: auto;
+}

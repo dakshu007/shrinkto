@@ -68,7 +68,7 @@ export const post: BlogPost = {
     ] },
     { type: "p", text: "Online services work too. For example, iLovePDF's [pricing page](https://www.ilovepdf.com/pricing) lists its free Image to PDF limit as 20 files and 40 MB per task. Those services upload your images to their servers to do the conversion, which is a trade-off worth weighing for personal documents." },
     { type: "h2", text: "Shrink Photos Before They Become Pages" },
-    { type: "p", text: "If your images come from web pages or a folder of large photos, the ShrinkTo Chrome extension can compress them before you build the PDF. Right-click an image on a page or pick files, set an exact KB target, and compare before and after. It removes location and camera data from the output and works offline. The free plan covers 5 images a day; Pro is a one-time $1." },
+    { type: "p", text: "If your images come from web pages or a folder of large photos, the ShrinkTo Chrome extension can compress them before you build the PDF. Right-click an image on a page or pick files, set an exact KB target, and compare before and after. It removes location and camera data from the output and works offline. The free plan covers 5 images a day; Pro is a one-time $4.99." },
     { type: "cta", title: "Compress images in one click from Chrome", text: "Right-click any image or pick files, set a KB target, and get a smaller file ready for your PDF.", href: "/chrome-extension-shrinkto-pro", label: "Get the ShrinkTo Extension" },
     { type: "p", text: "Whichever method you use, open the finished PDF once before you send it. Check that every page is there, the order is right, and small text is still readable when zoomed to 100%." },
   ],

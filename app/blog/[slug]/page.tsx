@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { POSTS, POSTS_BY_SLUG, type Block } from "@/lib/content/blog";
 import { TOOLS_BY_SLUG } from "@/lib/content/tools";
-import { SITE } from "@/lib/content/seo-map";
+import { SITE, LANDING_PAGES } from "@/lib/content/seo-map";
 import { Faq } from "@/components/Faq";
 import { Toc } from "@/components/blog/Toc";
 import { AiActions } from "@/components/blog/AiActions";
@@ -145,6 +145,19 @@ function renderBlock(block: Block, i: number) {
         </div>
       );
     case "cta":
+      if (block.variant === "inline") {
+        return (
+          <aside key={i} className={styles.ctaInline}>
+            <div>
+              <p className={styles.ctaInlineTitle}>{block.title}</p>
+              <p className={styles.ctaInlineText}>{renderInline(block.text)}</p>
+            </div>
+            <Link href={block.href} className={styles.ctaInlineBtn}>
+              {block.label} <ArrowRight size={16} aria-hidden />
+            </Link>
+          </aside>
+        );
+      }
       return (
         <aside key={i} className={styles.ctaBox}>
           <p className={styles.ctaBoxTitle}>{block.title}</p>
@@ -157,6 +170,64 @@ function renderBlock(block: Block, i: number) {
   }
 }
 
+type Cta = Extract<Block, { type: "cta" }>;
+const EXT_HREF = "/chrome-extension-shrinkto-pro";
+
+/**
+ * Every post gets exactly three calls to action: one after the intro (the
+ * most relevant web tool), a compact one in the middle, and one at the end
+ * (the Chrome extension). Authored CTA blocks are reused for top and bottom
+ * so their wording is kept; anything missing is filled in from the post's
+ * related tools.
+ */
+function withThreeCtas(body: Block[], tools: { slug: string; label: string }[]): Block[] {
+  const authored = body.filter((b): b is Cta => b.type === "cta");
+  const content = body.filter((b) => b.type !== "cta");
+  const primary = tools[0] ?? { slug: "compress-image", label: "Compress Image" };
+  const secondary = tools[1] ?? primary;
+
+  const top: Cta =
+    authored.find((c) => c.href !== EXT_HREF) ?? {
+      type: "cta",
+      title: `Try ${primary.label}, free`,
+      text: "Runs in your browser. No upload, no signup, no watermark.",
+      href: `/${primary.slug}`,
+      label: `Open ${primary.label}`,
+    };
+  const bottom: Cta =
+    authored.find((c) => c.href === EXT_HREF) ?? {
+      type: "cta",
+      title: "Shrink images from any page with ShrinkTo for Chrome",
+      text: "Right-click an image, pick a size like 50 KB, done. Free for 5 images a day, Pro is a one-time $4.99.",
+      href: EXT_HREF,
+      label: "Add to Chrome, free",
+    };
+  const middle: Cta = {
+    type: "cta",
+    variant: "inline",
+    title: secondary.slug === primary.slug ? "Ready to try it?" : `Try ${secondary.label}, free`,
+    text: "Free, private and done in seconds. Your files never leave your device.",
+    href: `/${secondary.slug}`,
+    label: secondary.slug === primary.slug ? `Open ${primary.label}` : `Open ${secondary.label}`,
+  };
+
+  const h2s = content.map((b, i) => (b.type === "h2" ? i : -1)).filter((i) => i >= 0);
+  const out: Block[] = [...content];
+  // Middle: before the h2 nearest the halfway point (skip the first h2).
+  if (h2s.length >= 3) {
+    const half = content.length / 2;
+    const mid = h2s.slice(1).reduce((a, b) => (Math.abs(b - half) < Math.abs(a - half) ? b : a));
+    out.splice(mid, 0, middle);
+  } else {
+    out.splice(Math.ceil(out.length / 2), 0, middle);
+  }
+  // Top: right before the first h2, i.e. after the opening answer.
+  const firstH2 = out.findIndex((b) => b.type === "h2");
+  out.splice(firstH2 > 0 ? firstH2 : Math.min(1, out.length), 0, top);
+  out.push(bottom);
+  return out;
+}
+
 export default async function BlogPostPage({ params }: Params) {
   const { slug } = await params;
   const post = POSTS_BY_SLUG[slug];
@@ -164,8 +235,19 @@ export default async function BlogPostPage({ params }: Params) {
 
   const url = `${SITE.url}/blog/${post.slug}`;
   const related = post.relatedTools
-    .map((s) => TOOLS_BY_SLUG[s] ?? { slug: s, label: s })
+    .map((s) => {
+      const tool = TOOLS_BY_SLUG[s];
+      if (tool) return tool;
+      const landing = LANDING_PAGES.find((l) => l.slug === s);
+      return { slug: s, label: landing?.h1 ?? s.replace(/-/g, " ") };
+    })
     .filter(Boolean);
+
+  const body = withThreeCtas(
+    post.body,
+    related.map((t) => ({ slug: t.slug, label: t.label })),
+  );
+  const firstP = body.findIndex((b) => b.type === "p");
 
   const tocItems = post.body
     .filter((b): b is Extract<Block, { type: "h2" }> => b.type === "h2")
@@ -226,7 +308,20 @@ export default async function BlogPostPage({ params }: Params) {
 
           <p className={styles.articleDesc}>{post.description}</p>
 
-          <div className={styles.body}>{post.body.map(renderBlock)}</div>
+          <Toc items={tocItems} variant="inline" />
+
+          <div className={styles.body}>
+            {body.map((b, i) =>
+              i === firstP && b.type === "p" ? (
+                <div key={i} className={styles.quickAnswer}>
+                  <p className={styles.quickAnswerLabel}>Quick answer</p>
+                  <p>{renderInline(b.text)}</p>
+                </div>
+              ) : (
+                renderBlock(b, i)
+              ),
+            )}
+          </div>
 
           {related.length > 0 && (
             <section className={styles.relatedTools}>

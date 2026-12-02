@@ -68,7 +68,7 @@ export const post: BlogPost = {
       "**Files outside the KB range or in the wrong format.** The portal blocks the upload, which costs time near the deadline.",
     ] },
     { type: "h2", text: "Can You Do This Faster in Chrome?" },
-    { type: "p", text: "If you are preparing files for several applications, the ShrinkTo Chrome extension lets you set an exact KB target, compare before and after with zoom so you can check your face and fingerprints stay sharp, and it removes location and camera data from the file. It works on your device and offline. The free plan covers 5 images a day, and Pro is a one-time $1." },
+    { type: "p", text: "If you are preparing files for several applications, the ShrinkTo Chrome extension lets you set an exact KB target, compare before and after with zoom so you can check your face and fingerprints stay sharp, and it removes location and camera data from the file. It works on your device and offline. The free plan covers 5 images a day, and Pro is a one-time $4.99." },
     { type: "cta", title: "Resize exam uploads from your browser", text: "Set an exact KB target, check sharpness with the before/after slider, and keep files on your device.", href: "/chrome-extension-shrinkto-pro", label: "Get the ShrinkTo Extension" },
     { type: "p", text: "Whatever tool you use, keep your exam photo and fingerprints away from sites that upload them to a server. ShrinkTo processes files locally in your browser, and our guide to [why browser-based tools are more private](/blog/browser-based-tools-are-more-private) shows how to check that for yourself." },
   ],

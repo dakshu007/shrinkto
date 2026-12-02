@@ -101,7 +101,7 @@ export function PdfToolShell({ slug, cta }: { slug: string; cta: string }) {
         onFiles={addFiles}
         accept={tool.accept}
         capture={tool.capture}
-        hint={tool.accept === "application/pdf" ? "PDF files" : "Image files"}
+        hint={tool.accept === "application/pdf" ? "PDF files" : tool.accept === "image/*" ? "Image files" : `${tool.accept.replace(/\./g, "").toUpperCase().split(",").join(", ")} files`}
         title={
           tool.multiple && files.length > 0
             ? "Add more pages"

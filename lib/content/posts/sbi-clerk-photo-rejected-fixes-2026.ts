@@ -61,7 +61,7 @@ export const post: BlogPost = {
     ] },
     { type: "p", text: "The simplest way to avoid these problems is to print your photos from the same file you upload, and to sign the way you signed for the upload." },
     { type: "h2", text: "Can You Fix All Four Files Faster?" },
-    { type: "p", text: "The ShrinkTo Chrome extension lets you pick files or right-click an image, set an exact KB target, and compare before and after with zoom, so you can see whether your signature or thumb print is still crisp. It removes location and camera data and works offline. The free plan includes 5 images a day; Pro is a one-time $1. If you are also applying to RBI or NABARD, see our [RBI Grade B and NABARD size guide](/blog/rbi-grade-b-nabard-photo-signature-size-2026)." },
+    { type: "p", text: "The ShrinkTo Chrome extension lets you pick files or right-click an image, set an exact KB target, and compare before and after with zoom, so you can see whether your signature or thumb print is still crisp. It removes location and camera data and works offline. The free plan includes 5 images a day; Pro is a one-time $4.99. If you are also applying to RBI or NABARD, see our [RBI Grade B and NABARD size guide](/blog/rbi-grade-b-nabard-photo-signature-size-2026)." },
     { type: "cta", title: "Resize SBI uploads in your browser", text: "Exact KB targets, a before/after check, and nothing uploaded to a server.", href: "/chrome-extension-shrinkto-pro", label: "Get the ShrinkTo Extension" },
   ],
   faqs: [

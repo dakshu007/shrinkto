@@ -48,7 +48,7 @@ export const post: BlogPost = {
     { type: "p", text: "A photo saved as PNG can be several times larger than the same photo as JPG, because PNG is lossless. If a PNG photo will not reach 200 KB, convert it with [PNG to JPG](/png-to-jpg) and then compress. Screenshots and graphics with large areas of flat color are different: they often compress well as PNG, and JPG can add faint smudges around text. Our [format comparison](/blog/jpeg-vs-png-vs-webp-vs-avif) explains which format suits which kind of image." },
     { type: "h2", text: "Shrink to 200 KB or 500 KB in One Click From Your Browser" },
     { type: "p", text: "The ShrinkTo Chrome extension puts these targets on a slider (20 KB through 1 MB) or lets you type any number. It typically lands at 94-99% of the target, never makes a file bigger, and keeps everything on your device. You can also right-click an image on any web page and shrink it to 200 KB or 500 KB without opening anything else. Presets such as Social (1080 px wide, under 500 KB) and Email (max 2048 px, under 1 MB) set the dimensions for you." },
-    { type: "p", text: "The free plan includes 5 images a day with every compression feature; Pro is a one-time $1 for unlimited images and batch ZIP downloads." },
+    { type: "p", text: "The free plan includes 5 images a day with every compression feature; Pro is a one-time $4.99 for unlimited images and batch ZIP downloads." },
     { type: "cta", title: "Do this in one click from your browser", text: "Right-click any image and shrink it to 200 KB or 500 KB, or drop a whole batch into the Studio. Free for 5 images a day.", href: "/chrome-extension-shrinkto-pro", label: "See the ShrinkTo Extension" },
     { type: "h2", text: "Mistakes That Make 200 KB Photos Look Bad" },
     { type: "ul", items: [
@@ -63,7 +63,7 @@ export const post: BlogPost = {
     { q: "How do I compress a JPG to 200 KB?", a: "Resize the photo to around 1,200-1,600 px on the long side, then compress it with a 200 KB target. ShrinkTo's 200 KB preset does the compression step automatically and lands just under the limit." },
     { q: "How do I reduce an image to 500 KB without losing quality?", a: "Keep the long side around 2,000-2,500 px and compress to a 500 KB target as JPG. At that size most photos look identical to the original on screen." },
     { q: "Why is my photo still blurry at 200 KB?", a: "Usually it was not resized first, or it started as an already-compressed copy. Begin from the original, resize to sensible dimensions, then compress once." },
-    { q: "Can I compress many photos to 500 KB at once?", a: "Yes. The ShrinkTo Chrome extension's Studio handles batches, and the one-time $1 Pro upgrade adds unlimited images and ZIP downloads." },
+    { q: "Can I compress many photos to 500 KB at once?", a: "Yes. The ShrinkTo Chrome extension's Studio handles batches, and the one-time $4.99 Pro upgrade adds unlimited images and ZIP downloads." },
     { q: "Should I convert PNG to JPG to get under 200 KB?", a: "For photos, yes, because JPG is far more compact for photographic content. Keep screenshots and simple graphics as PNG if they already fit." },
   ],
 };

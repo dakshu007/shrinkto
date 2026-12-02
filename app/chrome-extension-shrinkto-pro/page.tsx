@@ -37,15 +37,15 @@ const VERSION = "3.0.0";
 const UPDATED = "2026-11-24";
 
 const DESCRIPTION =
-  "Free Chrome extension that compresses JPG, PNG and WebP to the exact size you need, like 20 KB, 50 KB or 1 MB. Runs on your device, works offline. Pro is $1 for life.";
+  "Free Chrome extension that compresses JPG, PNG and WebP to the exact size you need, like 20 KB, 50 KB or 1 MB. Runs on your device, works offline. Pro is $4.99 for life.";
 
 export const metadata: Metadata = {
-  title: "ShrinkTo for Chrome: Compress Images to an Exact KB Size (Free Extension)",
+  title: { absolute: "ShrinkTo for Chrome: Compress Images to an Exact KB Size (Free Extension)" },
   description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "ShrinkTo for Chrome: any image, exactly the size you need",
-    description: "Pick 20 KB, 50 KB or 1 MB and every image lands just under it. Right-click any image on the web. On-device, free, Pro is $1 for life.",
+    description: "Pick 20 KB, 50 KB or 1 MB and every image lands just under it. Right-click any image on the web. On-device, free, Pro is $4.99 for life.",
     url: PAGE_URL,
     type: "website",
     images: [{ url: OG, width: 1200, height: 630, alt: "ShrinkTo for Chrome popup set to 50 KB" }],
@@ -120,7 +120,7 @@ const NEW_IN_3 = [
 ];
 
 const COMPARISON: Array<{ label: string; us: string; sites: string; subs: string }> = [
-  { label: "Price", us: "Free · Pro $1 once", sites: "Free with ads or limits", subs: "Monthly fee" },
+  { label: "Price", us: "Free · Pro $4.99 once", sites: "Free with ads or limits", subs: "Monthly fee" },
   { label: "Exact KB targeting", us: "yes", sites: "no", subs: "no" },
   { label: "Exam, signature and passport presets", us: "yes", sites: "no", subs: "no" },
   { label: "Images stay on your device", us: "yes", sites: "no", subs: "varies" },
@@ -139,11 +139,11 @@ const FAQS = [
   },
   {
     q: "Is ShrinkTo free?",
-    a: "Yes. The free plan includes 5 images every day with every compression feature: exact size, presets, resize, convert, smart PNG, before and after, and right-click. Pro is a one-time $1 payment for unlimited images, batch ZIP downloads, screenshot and shrink, right-click auto-save and custom file names.",
+    a: "Yes. The free plan includes 5 images every day with every compression feature: exact size, presets, resize, convert, smart PNG, before and after, and right-click. Pro is a one-time $4.99 payment for unlimited images, batch ZIP downloads, screenshot and shrink, right-click auto-save and custom file names.",
   },
   {
-    q: "Is $1 really a one-time payment?",
-    a: "Yes. You pay $1 once (plus sales tax where it applies) and Pro is yours for life, including future updates. There is no subscription. Checkout is handled by Dodo Payments and Pro activates automatically.",
+    q: "Is $4.99 really a one-time payment?",
+    a: "Yes. You pay $4.99 once (plus sales tax where it applies) and Pro is yours for life, including future updates. There is no subscription. Checkout is handled by Dodo Payments and Pro activates automatically.",
   },
   {
     q: "Does the extension upload my images?",
@@ -217,7 +217,7 @@ export default function ChromeExtensionPage() {
             <ul className={styles.trust}>
               <li><ShieldCheck size={16} aria-hidden /> 100% on-device</li>
               <li><WifiOff size={16} aria-hidden /> Works offline</li>
-              <li><Crown size={16} aria-hidden /> Pro is $1, for life</li>
+              <li><Crown size={16} aria-hidden /> Pro is $4.99, for life</li>
             </ul>
           </div>
           <div className={styles.heroVisual}>
@@ -243,7 +243,7 @@ export default function ChromeExtensionPage() {
         <dl>
           <div><dt>What it does</dt><dd>Compresses images to an exact KB or MB size</dd></div>
           <div><dt>Formats</dt><dd>JPG, PNG, WebP in and out</dd></div>
-          <div><dt>Price</dt><dd>Free 5 a day · Pro $1 once</dd></div>
+          <div><dt>Price</dt><dd>Free 5 a day · Pro $4.99 once</dd></div>
           <div><dt>Privacy</dt><dd>On-device, offline, EXIF removed</dd></div>
         </dl>
       </section>
@@ -383,7 +383,7 @@ export default function ChromeExtensionPage() {
       <section id="pricing" className={`container ${styles.section}`} aria-labelledby="pricing-title">
         <Reveal className={styles.head}>
           <p className={styles.eyebrow}>Pricing</p>
-          <h2 id="pricing-title" className={styles.h2}>Free every day. $1 for life.</h2>
+          <h2 id="pricing-title" className={styles.h2}>Free every day. $4.99 for life.</h2>
           <p className={styles.sub}>No subscription, ever.</p>
         </Reveal>
         <div className={styles.plans}>
@@ -403,7 +403,7 @@ export default function ChromeExtensionPage() {
           <div className={`${styles.plan} ${styles.planPro}`}>
             <span className={styles.flag}>Best value</span>
             <h3><Crown size={18} aria-hidden /> Pro · lifetime</h3>
-            <p className={styles.price}>$1 <span>one-time</span></p>
+            <p className={styles.price}>$4.99 <span>one-time</span></p>
             <ul>
               {["Unlimited images", "Batch ZIP downloads", "Screenshot and shrink any tab", "Right-click auto-save to Downloads", "Custom file names like {name}-{kb}kb", "3 browsers, every future update"].map((x) => (
                 <li key={x}><Check size={17} strokeWidth={2.6} aria-hidden /> {x}</li>
@@ -471,7 +471,7 @@ export default function ChromeExtensionPage() {
           isAccessibleForFree: true,
           offers: [
             { "@type": "Offer", name: "Free", price: "0", priceCurrency: "USD" },
-            { "@type": "Offer", name: "Pro (lifetime)", price: "1.00", priceCurrency: "USD", description: "One-time payment" },
+            { "@type": "Offer", name: "Pro (lifetime)", price: "4.99", priceCurrency: "USD", description: "One-time payment" },
           ],
           publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
           author: { "@type": "Person", name: SITE.author, url: SITE.authorUrl },

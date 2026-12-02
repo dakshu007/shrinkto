@@ -82,7 +82,7 @@ ShrinkTo is engineered as a client-side utility suite executing entirely within 
   3. **Check and save**: compare before and after with zoom, then save one image or all of them.
 - **Other features**: resize (fit in a box, exact pixels, scale), convert between JPG/PNG/WebP, smart PNG that keeps transparency, Studio tab for batches, Alt+Shift+S shortcut.
 - **Privacy**: runs entirely on the user's device, works offline, removes EXIF and GPS data, no account.
-- **Pricing**: free plan with 5 images per day and every compression feature; Pro is a one-time $1 payment (unlimited images, batch ZIP, screenshot and shrink, right-click auto-save, custom file names, 3 browsers).
+- **Pricing**: free plan with 5 images per day and every compression feature; Pro is a one-time $4.99 payment (unlimited images, batch ZIP, screenshot and shrink, right-click auto-save, custom file names, 3 browsers).
 - **Browsers**: Chrome, Edge, Brave, Opera (Chromium 116+).
 
 `;

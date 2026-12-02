@@ -5,6 +5,16 @@ import type { Tool } from "./tools";
 import type { LandingPage } from "./seo-map";
 import { LANDING_PAGES } from "./seo-map";
 import { IMAGE_SIZE_GUIDES, PDF_SIZE_GUIDES, sharpDimensions } from "./size-guides";
+import type { ToolGuide } from "./tool-guides";
+import { IMAGE_TOOL_GUIDES } from "./tool-guides-image";
+import { PDF_TOOL_GUIDES } from "./tool-guides-pdf";
+import { PDF_TOOL_GUIDES_2 } from "./tool-guides-pdf2";
+
+const TOOL_GUIDES: Record<string, ToolGuide> = {
+  ...IMAGE_TOOL_GUIDES,
+  ...PDF_TOOL_GUIDES,
+  ...PDF_TOOL_GUIDES_2,
+};
 
 export interface QA {
   q: string;
@@ -21,6 +31,7 @@ export interface Link {
 /** Page-specific guidance shown under the steps (exact-size pages). */
 export interface Guide {
   title: string;
+  about?: string;
   usedForTitle: string;
   usedFor: string[];
   tips: string[];
@@ -100,7 +111,31 @@ const OVERRIDES: Record<string, Partial<ToolContent>> = {
 export function getToolContent(tool: Tool): ToolContent {
   const base = getGenericContent(tool);
   const o = OVERRIDES[tool.slug];
-  return o ? { ...base, ...o, faqs: o.faqs ?? base.faqs } : base;
+  const merged = o ? { ...base, ...o, faqs: o.faqs ?? base.faqs } : base;
+  return withToolGuide(merged, tool.slug, tool.label);
+}
+
+/** Attach the page-specific guide and FAQs, when one is written. */
+function withToolGuide(content: ToolContent, slug: string, label: string): ToolContent {
+  const tg = TOOL_GUIDES[slug];
+  if (!tg) return content;
+  return {
+    ...content,
+    // Page-specific questions first, then the shared privacy answers.
+    faqs: [...tg.faqs, ...content.faqs.filter((f) => !tg.faqs.some((g) => g.q === f.q))],
+    guide: content.guide ?? {
+      title: `${label}: what to know`,
+      about: tg.about,
+      usedForTitle: "What people use it for",
+      usedFor: tg.usedFor,
+      tips: tg.tips,
+      guides: [
+        ...tg.guides.map((g) => ({ href: `/blog/${g.slug}`, label: g.label })),
+        { href: "/chrome-extension-shrinkto-pro", label: "Do it from any page: ShrinkTo for Chrome" },
+      ],
+      otherSizes: [],
+    },
+  };
 }
 
 function getGenericContent(tool: Tool): ToolContent {
@@ -178,10 +213,10 @@ export function getLandingContent(landing: LandingPage): ToolContent {
     };
   }
 
-  return {
+  return withToolGuide({
     answer: `To ${landing.h1.toLowerCase()}, drop your ${landing.kind === "pdf" ? "PDF" : "image"} below - ShrinkTo hits ${sizeLabel} ${landing.kind === "pdf" ? "or close to it" : "exactly"} using a quality binary search, free and entirely in your browser.`,
     steps: landing.kind === "pdf" ? pdfSteps(`compresses it to about ${sizeLabel}`) : imageSteps(`compresses it to ${sizeLabel}`),
     faqs,
     guide,
-  };
+  }, landing.slug, landing.h1);
 }

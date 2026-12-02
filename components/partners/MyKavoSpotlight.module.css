@@ -47,7 +47,8 @@
 .md .stMark, .md .mkMark { width: 32px; height: 32px; }
 .sm .stMark, .sm .mkMark { width: 24px; height: 24px; }
 .stMark { color: #fff; background: #1A73E8; box-shadow: 0 8px 20px rgba(26, 115, 232, 0.3); }
-.mkMark { background: #151515; box-shadow: 0 8px 20px rgba(21, 21, 21, 0.2); }
+.mkMark { overflow: hidden; box-shadow: 0 8px 20px rgba(21, 21, 21, 0.2); }
+.mkMark img { width: 100%; height: 100%; }
 .times { display: grid; place-items: center; color: #9aa0a6; animation: breathe 3s ease-in-out infinite; }
 @keyframes breathe { 50% { transform: scale(1.18); color: #5f6368; } }
 

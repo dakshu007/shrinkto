@@ -13,7 +13,8 @@
 .marks { display: flex; align-items: center; margin: 36px 0 30px; }
 .bigSt, .bigMk { display: grid; place-items: center; width: 92px; height: 92px; border-radius: 28px; animation: in 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
 .bigSt { color: #fff; background: #1A73E8; box-shadow: 0 20px 44px rgba(26, 115, 232, 0.35); --from: -60px; }
-.bigMk { background: #151515; box-shadow: 0 20px 44px rgba(21, 21, 21, 0.25); --from: 60px; animation-delay: 0.1s; }
+.bigMk { overflow: hidden; box-shadow: 0 20px 44px rgba(21, 21, 21, 0.25); --from: 60px; animation-delay: 0.1s; }
+.bigMk img { width: 100%; height: 100%; }
 @keyframes in { from { opacity: 0; transform: translateX(var(--from)) scale(0.8); } }
 .link { position: relative; width: 90px; height: 2px; background: #e8eaed; overflow: hidden; }
 .link span { position: absolute; inset: 0; width: 40%; background: linear-gradient(90deg, transparent, #1A73E8, #FFD400, transparent); animation: flow 2.2s linear infinite; }

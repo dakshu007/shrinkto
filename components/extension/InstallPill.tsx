@@ -25,7 +25,7 @@ export function InstallPill({ href }: { href: string }) {
       <ProMark size={30} />
       <div className={styles.txt}>
         <b>ShrinkTo for Chrome</b>
-        <span>Free · Pro $1 lifetime</span>
+        <span>Free · Pro $4.99 lifetime</span>
       </div>
       <a href={href} target="_blank" rel="noopener noreferrer" className={styles.cta} tabIndex={show ? 0 : -1}>
         <Puzzle size={16} aria-hidden /> Add to Chrome <ArrowRight size={15} aria-hidden />

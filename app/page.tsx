@@ -21,6 +21,8 @@ import {
 import { ExtensionBand } from "@/components/extension/ExtensionBand";
 import { ProMark } from "@/components/extension/ProMark";
 import { MyKavoSpotlight } from "@/components/partners/MyKavoSpotlight";
+import { YouTubeLite } from "@/components/video/YouTubeLite";
+import { JsonLd } from "@/components/seo/JsonLd";
 import styles from "./home.module.css";
 
 export const metadata: Metadata = metadataFor("/");
@@ -82,7 +84,7 @@ const FAQS = [
   },
   {
     q: "Is there a ShrinkTo Chrome extension?",
-    a: "Yes. ShrinkTo for Chrome puts exact-size compression in your toolbar and right-click menu: right-click any image on a website and choose Shrink to 50 KB. It runs on your device, is free for 5 images a day, and Pro is a one-time $1.",
+    a: "Yes. ShrinkTo for Chrome puts exact-size compression in your toolbar and right-click menu: right-click any image on a website and choose Shrink to 50 KB. It runs on your device, is free for 5 images a day, and Pro is a one-time $4.99.",
   },
   {
     q: "Is there a limit on file size or how many images I can do?",
@@ -124,6 +126,32 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
+
+      {/* Product video */}
+      <section className={`container ${styles.section} ${styles.videoSection}`} aria-labelledby="video-title">
+        <h2 id="video-title" className={styles.sectionTitle}>See ShrinkTo in 30 seconds</h2>
+        <p className={styles.sectionLede}>
+          Drop a photo, pick a size like 20 KB or 1 MB, and download. Everything runs in your browser.
+        </p>
+        <div className={styles.video}>
+          <YouTubeLite id="d1QlShSeidI" title="ShrinkTo - Compress Your Photo In High Quality" />
+        </div>
+      </section>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "VideoObject",
+          name: "ShrinkTo - Compress Your Photo In High Quality",
+          description:
+            "Drop a photo, pick a size, download. ShrinkTo compresses JPG, PNG, WebP and AVIF to an exact KB target right in your browser - no upload, no signup, no limits.",
+          thumbnailUrl: "https://i.ytimg.com/vi/d1QlShSeidI/maxresdefault.jpg",
+          uploadDate: "2026-10-18T11:30:29-07:00",
+          duration: "PT30S",
+          contentUrl: "https://www.youtube.com/watch?v=d1QlShSeidI",
+          embedUrl: "https://www.youtube.com/embed/d1QlShSeidI",
+          publisher: { "@type": "Organization", name: "ShrinkTo", url: SITE.url },
+        }}
+      />
 
       {/* Chrome extension */}
       <section className={`container ${styles.section}`} aria-label="ShrinkTo for Chrome">

@@ -26,7 +26,7 @@ import styles from "./mykavo.module.css";
 const PAGE_URL = `${SITE.url}/partners/mykavo`;
 
 export const metadata: Metadata = {
-  title: "ShrinkTo × MyKavo - Partners for fast, healthy websites",
+  title: { absolute: "ShrinkTo × MyKavo - Partners for fast, healthy websites" },
   description:
     "ShrinkTo makes your images small; MyKavo watches the pages they live on. Page weight, SEO, uptime and visual changes - monitored, with an email the moment something breaks. Free plan for one website.",
   alternates: { canonical: PAGE_URL },

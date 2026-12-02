@@ -62,7 +62,7 @@ const EXPLICIT: Record<string, SeoEntry> = {
   "/pdf-to-word": {
     title: "PDF to Word Converter - Free & Private | ShrinkTo",
     description:
-      "Convert PDF to editable Word (DOC/DOCX) free in your browser. No upload, no signup, no watermark. Files never leave your device.",
+      "Convert PDF to editable Word (DOCX) free in your browser. No upload, no signup, no watermark. Files never leave your device.",
     focusKeyword: "pdf to word converter",
     secondaryKeywords: ["convert pdf to word", "pdf to docx", "pdf to word free online", "pdf to editable word", "pdf to word no upload"],
     h1: "PDF to Word Converter",
@@ -70,7 +70,7 @@ const EXPLICIT: Record<string, SeoEntry> = {
   "/merge-pdf": {
     title: "Merge PDF - Combine PDF Files Free, No Upload | ShrinkTo",
     description:
-      "Merge multiple PDFs into one in your browser. Reorder before combining. No upload, no signup, unlimited and free.",
+      "Merge multiple PDFs into one in your browser. Files join in the order you add them. No upload, no signup, unlimited and free.",
     focusKeyword: "merge pdf",
     secondaryKeywords: ["combine pdf", "merge pdf files", "join pdf", "merge pdf online free", "merge pdf no upload"],
     h1: "Merge PDF",

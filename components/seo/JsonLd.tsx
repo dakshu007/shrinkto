@@ -22,9 +22,12 @@ export function OrganizationJsonLd() {
         logo: `${SITE.url}/icon.svg`,
         description: SITE.description,
         founder: { "@type": "Person", name: SITE.author, url: SITE.authorUrl },
+        parentOrganization: { "@type": "Organization", name: "MyKavo", url: "https://mykavo.app" },
         sameAs: [
           SITE.authorUrl,
           "https://github.com/dakshu007",
+          "https://chromewebstore.google.com/detail/ockmaabodaeeopcajpdlhjhkgllddoia",
+          "https://www.youtube.com/watch?v=d1QlShSeidI",
         ],
       }}
     />

@@ -51,7 +51,7 @@ export const def: ToolModule = {
   accept: ".xls,.xlsx,.csv",
   multiple: false,
   cta: "Convert to PDF",
-  note: "Each worksheet is rendered as a table and starts on a new page (landscape for wide sheets).",
+  note: "Each worksheet is rendered as a table on landscape pages.",
   async process(files: File[], _opts: OptionValues): Promise<PdfOutput[]> {
     const file = files[0];
     if (!file) throw new Error("Please choose a spreadsheet.");
