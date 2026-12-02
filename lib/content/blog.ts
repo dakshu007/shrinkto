@@ -16,6 +16,24 @@ import { post as compressImagesInChromeRightClick } from "./posts/compress-image
 import { post as convertPngToJpgWithoutLosingQuality } from "./posts/convert-png-to-jpg-without-losing-quality";
 import { post as imageUploadSizeLimitsCheatSheet } from "./posts/image-upload-size-limits-cheat-sheet";
 import { post as compressScreenshotFileSize } from "./posts/compress-screenshot-file-size";
+// Rebuilt at their original URLs (Search Console 404 report).
+import { post as neetPhotoSignatureSize2026 } from "./posts/neet-photo-signature-size-2026";
+import { post as rbiGradeBNabardPhotoSignatureSize2026 } from "./posts/rbi-grade-b-nabard-photo-signature-size-2026";
+import { post as sbiClerkPhotoRejectedFixes2026 } from "./posts/sbi-clerk-photo-rejected-fixes-2026";
+import { post as aadhaarCardPhotoSizeFormat2026 } from "./posts/aadhaar-card-photo-size-format-2026";
+import { post as makeAadhaarPanPassportPhotoAtHome } from "./posts/make-aadhaar-pan-passport-photo-at-home";
+import { post as indianDrivingLicencePhotoSize2026 } from "./posts/indian-driving-licence-photo-size-2026";
+import { post as tinypngAlternative2026 } from "./posts/tinypng-alternative-2026";
+import { post as ilovepdfAlternativeFree } from "./posts/ilovepdf-alternative-free";
+import { post as smallpdfAlternative2026 } from "./posts/smallpdf-alternative-2026";
+import { post as adobeAcrobatAlternative2026 } from "./posts/adobe-acrobat-alternative-2026";
+import { post as isSmallpdfSafe2026 } from "./posts/is-smallpdf-safe-2026";
+import { post as isIlovepdfSafe2026 } from "./posts/is-ilovepdf-safe-2026";
+import { post as convertImageToPdfOnlineFree2026 } from "./posts/convert-image-to-pdf-online-free-2026";
+import { post as convertPdfToJpgOnlineFree2026 } from "./posts/convert-pdf-to-jpg-online-free-2026";
+import { post as compressPdfWithoutWatermark2026 } from "./posts/compress-pdf-without-watermark-2026";
+import { post as smallpdfFreeLimits2026 } from "./posts/smallpdf-free-limits-2026";
+import { post as ilovepdfFreeLimits2026 } from "./posts/ilovepdf-free-limits-2026";
 
 export type Block =
   | { type: "p"; text: string }
@@ -728,9 +746,29 @@ const NEW_POSTS: BlogPost[] = [
   convertPngToJpgWithoutLosingQuality,
   imageUploadSizeLimitsCheatSheet,
   compressScreenshotFileSize,
+  neetPhotoSignatureSize2026,
+  rbiGradeBNabardPhotoSignatureSize2026,
+  sbiClerkPhotoRejectedFixes2026,
+  aadhaarCardPhotoSizeFormat2026,
+  makeAadhaarPanPassportPhotoAtHome,
+  indianDrivingLicencePhotoSize2026,
+  tinypngAlternative2026,
+  ilovepdfAlternativeFree,
+  smallpdfAlternative2026,
+  adobeAcrobatAlternative2026,
+  isSmallpdfSafe2026,
+  isIlovepdfSafe2026,
+  convertImageToPdfOnlineFree2026,
+  convertPdfToJpgOnlineFree2026,
+  compressPdfWithoutWatermark2026,
+  smallpdfFreeLimits2026,
+  ilovepdfFreeLimits2026,
 ];
 
-export const POSTS: BlogPost[] = [...NEW_POSTS, ...CORE_POSTS];
+// Newest first, so the blog index and feeds lead with recent posts.
+export const POSTS: BlogPost[] = [...NEW_POSTS, ...CORE_POSTS].sort((a, b) =>
+  b.date.localeCompare(a.date),
+);
 
 export const POSTS_BY_SLUG: Record<string, BlogPost> = Object.fromEntries(
   POSTS.map((p) => [p.slug, p]),

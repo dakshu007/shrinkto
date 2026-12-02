@@ -63,7 +63,7 @@ export const TOOLS: Tool[] = [
   { slug: "split-pdf", label: "Split PDF", description: "Split a PDF by page ranges into separate files.", category: "organize", kind: "pdf", icon: "Scissors", accept: "application/pdf" },
   { slug: "remove-pages", label: "Remove Pages", description: "Delete the pages you don't need.", category: "organize", kind: "pdf", icon: "Trash2", accept: "application/pdf" },
   { slug: "extract-pages", label: "Extract Pages", description: "Pull selected pages into a new PDF.", category: "organize", kind: "pdf", icon: "Copy", accept: "application/pdf" },
-  { slug: "organize-pdf", label: "Organize PDF", description: "Reorder, rotate and delete pages visually.", category: "organize", kind: "pdf", icon: "LayoutGrid", accept: "application/pdf" },
+  { slug: "organize-pdf", label: "Organize PDF", description: "Reverse the page order or rotate every page at once.", category: "organize", kind: "pdf", icon: "LayoutGrid", accept: "application/pdf" },
   { slug: "scan-to-pdf", label: "Scan to PDF", description: "Capture from your camera straight to PDF.", category: "organize", kind: "pdf", icon: "Camera", accept: "image/*" },
 
   // ---- Optimize PDF ----

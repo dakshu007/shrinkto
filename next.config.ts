@@ -2,8 +2,6 @@ import type { NextConfig } from "next";
 
 const ALTERNATIVES = "/blog/best-ilovepdf-smallpdf-tinypng-alternatives-2026";
 const PRIVACY_POST = "/blog/browser-based-tools-are-more-private";
-const EXAM_PHOTO = "/blog/compress-photo-to-20kb-50kb";
-const ID_PHOTO = "/blog/passport-photo-size-online";
 const WEB_SPEED = "/blog/compress-images-for-core-web-vitals";
 
 /** Retired URL -> closest live page. Each also matches with ".html" appended. */
@@ -20,37 +18,19 @@ const LEGACY_MOVES: Record<string, string> = {
   "/partner": "/partners",
   "/demosite": "/",
   "/wordpress/pricing": "/chrome-extension-shrinkto-pro",
-  // Exam and ID photo posts.
-  "/blog/rbi-grade-b-nabard-photo-signature-size-2026": EXAM_PHOTO,
-  "/blog/neet-photo-signature-size-2026": EXAM_PHOTO,
-  "/blog/sbi-clerk-photo-rejected-fixes-2026": EXAM_PHOTO,
-  "/blog/aadhaar-card-photo-size-format-2026": ID_PHOTO,
-  "/blog/make-aadhaar-pan-passport-photo-at-home": ID_PHOTO,
-  "/blog/indian-driving-licence-photo-size-2026": ID_PHOTO,
   // Comparison and alternative posts, folded into one roundup.
   "/blog/shrinkto-vs-ilovepdf-2026": ALTERNATIVES,
   "/blog/pdf24-vs-shrinkto-2026": ALTERNATIVES,
   "/blog/sejda-vs-shrinkto-2026": ALTERNATIVES,
   "/blog/tinypng-vs-shrinkto-2026": ALTERNATIVES,
-  "/blog/ilovepdf-alternative-free": ALTERNATIVES,
   "/blog/ilovepdf-alternative-no-upload-2026": ALTERNATIVES,
   "/blog/ilovepdf-premium-worth-it-2026": ALTERNATIVES,
-  "/blog/ilovepdf-free-limits-2026": ALTERNATIVES,
-  "/blog/smallpdf-alternative-2026": ALTERNATIVES,
-  "/blog/smallpdf-free-limits-2026": ALTERNATIVES,
-  "/blog/tinypng-alternative-2026": ALTERNATIVES,
   "/blog/tinypng-alternative-no-upload-2026": ALTERNATIVES,
-  "/blog/adobe-acrobat-alternative-2026": ALTERNATIVES,
   "/blog/best-pdf-tools-2026": ALTERNATIVES,
-  "/blog/is-smallpdf-safe-2026": PRIVACY_POST,
-  "/blog/is-ilovepdf-safe-2026": PRIVACY_POST,
   "/blog/best-privacy-tools-no-upload-2026": PRIVACY_POST,
   // How-to posts that merged into newer guides or tools.
   "/blog/best-image-compressors-2026": "/blog/best-image-compressor-chrome-extension",
   "/blog/compress-image-to-100kb-without-quality-loss": "/blog/compress-image-to-100kb",
-  "/blog/compress-pdf-without-watermark-2026": "/compress-pdf",
-  "/blog/convert-image-to-pdf-online-free-2026": "/jpg-to-pdf",
-  "/blog/convert-pdf-to-jpg-online-free-2026": "/pdf-to-jpg",
   "/blog/remove-background-from-photo-free": "/all-tools",
   "/blog/google-apps-script-form-tutorial": "/blog",
   // Retired WordPress plugin posts.
