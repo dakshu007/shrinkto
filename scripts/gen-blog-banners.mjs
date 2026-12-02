@@ -586,6 +586,124 @@ const POSTS = [
         <text x="265" y="318" font-family="${FONT}" font-size="18" font-weight="800" fill="#fff" text-anchor="middle" opacity="${p}">${kb(lerp(2800, 180, p))}</text>`;
     },
   },
+  // ---- December 2026: rebuilt posts (same art per family, no spec numbers) ----------
+  ...[
+    ["neet-photo-signature-size-2026", ["NEET 2026", "photo & signature", "size guide"], ["Photo", "Signature", "Thumb"]],
+    ["rbi-grade-b-nabard-photo-signature-size-2026", ["RBI Grade B &", "NABARD upload", "size guide"], ["Photo", "Signature", "Declaration"]],
+    ["sbi-clerk-photo-rejected-fixes-2026", ["SBI Clerk photo", "rejected?", "Fix it fast"], ["Photo", "Signature", "Thumb"]],
+    ["aadhaar-card-photo-size-format-2026", ["Aadhaar photo", "size & format", "explained"], ["Photo", "Scan", "Masked copy"]],
+    ["make-aadhaar-pan-passport-photo-at-home", ["Make ID photos", "at home: PAN,", "passport & more"], ["PAN", "Passport", "Forms"]],
+    ["indian-driving-licence-photo-size-2026", ["Driving licence", "photo & signature", "size (Sarathi)"], ["Photo", "Signature", "Docs"]],
+  ].map(([slug, title, pills]) => ({
+    slug,
+    still: 0.9,
+    title,
+    draw(t) {
+      const p = seg(t, 0.1, 0.6);
+      return `
+        <rect x="120" y="44" width="160" height="196" rx="12" fill="${C.pale}"/>
+        <circle cx="200" cy="118" r="38" fill="${C.sky}"/>
+        <path d="M136 240 C136 172 264 172 264 240 Z" fill="${C.blue}"/>
+        <rect x="120" y="44" width="160" height="196" rx="12" fill="none" stroke="${C.gold}" stroke-width="4" stroke-dasharray="10 8"/>
+        ${pills.map((label, i) => {
+          const o = seg(t, 0.35 + i * 0.12, 0.55 + i * 0.12);
+          const w = 104, x = 200 - (pills.length * w + (pills.length - 1) * 10) / 2 + i * (w + 10);
+          return `<g opacity="${o}"><rect x="${x}" y="276" width="${w}" height="38" rx="19" fill="${i === 0 ? C.green : C.bg2}"/>
+          <text x="${x + w / 2}" y="301" font-family="${FONT}" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">${label}</text></g>`;
+        }).join("")}
+        <text x="200" y="358" font-family="${FONT}" font-size="18" font-weight="700" fill="${C.mute}" text-anchor="middle" opacity="${p}">right size · right format · first try</text>`;
+    },
+  })),
+  ...[
+    ["tinypng-alternative-2026", ["TinyPNG", "alternatives", "in 2026"], "TinyPNG"],
+    ["ilovepdf-alternative-free", ["Free iLovePDF", "alternatives", "that work"], "iLovePDF"],
+    ["smallpdf-alternative-2026", ["Smallpdf", "alternatives", "in 2026"], "Smallpdf"],
+    ["adobe-acrobat-alternative-2026", ["Free Adobe", "Acrobat", "alternatives"], "Acrobat"],
+  ].map(([slug, title, name]) => ({
+    slug,
+    still: 0.95,
+    title,
+    draw(t) {
+      const rise = lerp(40, 0, seg(t, 0.2, 0.6));
+      return `
+        <rect x="70" y="70" width="260" height="96" rx="16" fill="${C.bg2}" stroke="${C.mute}" stroke-width="3"/>
+        <text x="200" y="128" font-family="${FONT}" font-size="28" font-weight="800" fill="${C.mute}" text-anchor="middle">${name}</text>
+        <path d="M200 182 L200 222 M186 208 L200 222 L214 208" stroke="${C.sky}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <g transform="translate(0 ${rise})" opacity="${seg(t, 0.15, 0.5)}">
+          <rect x="70" y="240" width="260" height="110" rx="16" fill="${C.blue}"/>
+          <rect x="92" y="262" width="36" height="36" rx="10" fill="${C.bg}"/>
+          ${sparkleMark(110, 280, 12)}
+          <text x="140" y="290" font-family="${FONT}" font-size="24" font-weight="800" fill="${C.white}">ShrinkTo</text>
+          <text x="92" y="330" font-family="${FONT}" font-size="16" font-weight="600" fill="${C.pale}">free · no upload · no signup</text>
+        </g>`;
+    },
+  })),
+  ...[
+    ["is-smallpdf-safe-2026", ["Is Smallpdf", "safe to use?", "What to know"], "Smallpdf"],
+    ["is-ilovepdf-safe-2026", ["Is iLovePDF", "safe to use?", "What to know"], "iLovePDF"],
+  ].map(([slug, title, name]) => ({
+    slug,
+    still: 0.9,
+    title,
+    draw(t) {
+      const p = seg(t, 0.2, 0.7);
+      return `
+        <path d="M200 50 L310 92 L310 176 C310 250 260 300 200 324 C140 300 90 250 90 176 L90 92 Z" fill="${C.bg2}" stroke="${C.sky}" stroke-width="5"/>
+        <path d="M150 186 L188 222 L254 150" fill="none" stroke="${C.green}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="180" stroke-dashoffset="${180 * (1 - p)}"/>
+        <text x="200" y="368" font-family="${FONT}" font-size="20" font-weight="700" fill="${C.pale}" text-anchor="middle">${name} · encryption · deletion</text>`;
+    },
+  })),
+  ...[
+    ["convert-image-to-pdf-online-free-2026", ["Convert images", "to one PDF", "free"], "JPG", "PDF"],
+    ["convert-pdf-to-jpg-online-free-2026", ["Convert PDF", "pages to JPG", "free"], "PDF", "JPG"],
+  ].map(([slug, title, from, to]) => ({
+    slug,
+    still: 0.9,
+    title,
+    draw(t) {
+      const p = seg(t, 0.2, 0.7);
+      const doc = (x, label, color) => `
+        <rect x="${x}" y="90" width="120" height="156" rx="12" fill="${C.pale}"/>
+        <path d="M${x + 84} 90 L${x + 120} 126 L${x + 84} 126 Z" fill="${C.sky}"/>
+        <rect x="${x + 20}" y="200" width="80" height="32" rx="10" fill="${color}"/>
+        <text x="${x + 60}" y="222" font-family="${FONT}" font-size="17" font-weight="800" fill="#fff" text-anchor="middle">${label}</text>`;
+      return `${doc(50, from, C.bg2)}
+        <path d="M184 168 L216 168 M204 156 L218 168 L204 180" stroke="${C.sky}" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <g opacity="${0.3 + 0.7 * p}">${doc(230, to, C.green)}</g>
+        <text x="200" y="312" font-family="${FONT}" font-size="19" font-weight="700" fill="${C.mute}" text-anchor="middle">in your browser · no upload</text>`;
+    },
+  })),
+  {
+    slug: "compress-pdf-without-watermark-2026",
+    still: 0.9,
+    title: ["Compress a PDF", "without a", "watermark"],
+    draw(t) {
+      const p = seg(t, 0.2, 0.7);
+      return `
+        <rect x="110" y="50" width="180" height="230" rx="14" fill="${C.pale}"/>
+        ${[0, 1, 2, 3, 4].map((i) => `<rect x="134" y="${84 + i * 30}" width="${[132, 110, 124, 90, 116][i]}" height="10" rx="5" fill="${C.sky}"/>`).join("")}
+        <text x="200" y="200" font-family="${FONT}" font-size="30" font-weight="800" fill="${C.red}" text-anchor="middle" transform="rotate(-20 200 200)" opacity="${1 - p}">WATERMARK</text>
+        <rect x="130" y="300" width="140" height="42" rx="21" fill="${C.green}" opacity="${p}"/>
+        <text x="200" y="328" font-family="${FONT}" font-size="18" font-weight="800" fill="#fff" text-anchor="middle" opacity="${p}">clean · smaller</text>`;
+    },
+  },
+  ...[
+    ["smallpdf-free-limits-2026", ["Smallpdf free", "plan limits", "explained"], "Smallpdf"],
+    ["ilovepdf-free-limits-2026", ["iLovePDF free", "plan limits", "explained"], "iLovePDF"],
+  ].map(([slug, title, name]) => ({
+    slug,
+    still: 0.9,
+    title,
+    draw(t) {
+      const p = seg(t, 0.1, 0.7);
+      const r = 86, circ = Math.PI * r;
+      return `
+        <path d="M${200 - r} 230 A${r} ${r} 0 0 1 ${200 + r} 230" fill="none" stroke="${C.bg2}" stroke-width="22" stroke-linecap="round"/>
+        <path d="M${200 - r} 230 A${r} ${r} 0 0 1 ${200 + r} 230" fill="none" stroke="${p > 0.85 ? C.gold : C.sky}" stroke-width="22" stroke-linecap="round" stroke-dasharray="${circ * p} ${circ}"/>
+        <text x="200" y="222" font-family="${FONT}" font-size="22" font-weight="800" fill="${C.white}" text-anchor="middle">${name}</text>
+        <text x="200" y="300" font-family="${FONT}" font-size="20" font-weight="700" fill="${C.pale}" text-anchor="middle">free plan · what's included</text>`;
+    },
+  })),
 ];
 
 // ---- render -----------------------------------------------------------------------
