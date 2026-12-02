@@ -47,12 +47,12 @@ export const CATEGORIES: CategoryMeta[] = [
 export const TOOLS: Tool[] = [
   // ---- Image ----
   { slug: "compress-image", label: "Compress Image", description: "Shrink JPG, PNG, WebP & AVIF to an exact KB size.", category: "image", kind: "image", icon: "Minimize2", accept: "image/*" },
-  { slug: "resize-image", label: "Resize Image", description: "Change dimensions by pixels or percentage.", category: "image", kind: "image", icon: "Crop", accept: "image/*" },
-  { slug: "crop-image", label: "Crop Image", description: "Trim and crop to any aspect ratio.", category: "image", kind: "image", icon: "Crop", accept: "image/*" },
+  { slug: "resize-image", label: "Resize Image", description: "Change width and height in pixels.", category: "image", kind: "image", icon: "Crop", accept: "image/*" },
+  { slug: "crop-image", label: "Crop Image", description: "Trim edges with a freeform crop box.", category: "image", kind: "image", icon: "Crop", accept: "image/*" },
   { slug: "convert-image", label: "Convert Image", description: "Switch between JPG, PNG, WebP and AVIF.", category: "image", kind: "image", icon: "RefreshCw", accept: "image/*" },
   { slug: "heic-to-jpg", label: "HEIC to JPG", description: "Convert iPhone HEIC photos to universal JPG.", category: "image", kind: "image", icon: "Image", accept: "image/heic,image/heif,.heic,.heif" },
   { slug: "png-to-jpg", label: "PNG to JPG", description: "Convert PNG images to compact JPG.", category: "image", kind: "image", icon: "Image", accept: "image/png" },
-  { slug: "jpg-to-png", label: "JPG to PNG", description: "Convert JPG to lossless PNG.", category: "image", kind: "image", icon: "Image", accept: "image/jpeg" },
+  { slug: "jpg-to-png", label: "JPG to PNG", description: "Convert JPG photos to PNG.", category: "image", kind: "image", icon: "Image", accept: "image/jpeg" },
   { slug: "webp-converter", label: "WebP Converter", description: "Convert images to and from WebP.", category: "image", kind: "image", icon: "RefreshCw", accept: "image/*" },
   { slug: "increase-image-size-in-kb", label: "Increase Image Size in KB", description: "Make a photo bigger in KB to meet a form's minimum - looks identical.", category: "image", kind: "image", icon: "ArrowUpFromLine", accept: "image/*" },
   { slug: "rotate-image", label: "Rotate & Flip Image", description: "Rotate 90°/180° or mirror photos, in bulk.", category: "image", kind: "image", icon: "RotateCw", accept: "image/*" },
@@ -84,7 +84,7 @@ export const TOOLS: Tool[] = [
   { slug: "pdf-to-word", label: "PDF to Word", description: "Convert PDF to an editable Word document.", category: "convert", kind: "pdf", icon: "FileType", accept: "application/pdf" },
   { slug: "pdf-to-powerpoint", label: "PDF to PowerPoint", description: "Convert PDF pages into PPTX slides.", category: "convert", kind: "pdf", icon: "FileType", accept: "application/pdf" },
   { slug: "pdf-to-excel", label: "PDF to Excel", description: "Extract tables from PDF into Excel.", category: "convert", kind: "pdf", icon: "FileType", accept: "application/pdf" },
-  { slug: "pdf-to-pdfa", label: "PDF to PDF/A", description: "Convert to the PDF/A archival format.", category: "convert", kind: "pdf", icon: "FileText", accept: "application/pdf" },
+  { slug: "pdf-to-pdfa", label: "PDF/A Prep", description: "Clean up PDF metadata and re-save the file.", category: "convert", kind: "pdf", icon: "FileText", accept: "application/pdf" },
 
   // ---- Edit PDF ----
   { slug: "rotate-pdf", label: "Rotate PDF", description: "Rotate one or all pages permanently.", category: "edit", kind: "pdf", icon: "RotateCw", accept: "application/pdf" },
@@ -92,10 +92,10 @@ export const TOOLS: Tool[] = [
   { slug: "watermark-pdf", label: "Watermark PDF", description: "Stamp text or an image watermark.", category: "edit", kind: "pdf", icon: "Droplet", accept: "application/pdf" },
   { slug: "crop-pdf", label: "Crop PDF", description: "Trim PDF margins and crop pages.", category: "edit", kind: "pdf", icon: "Crop", accept: "application/pdf" },
   { slug: "edit-pdf", label: "Edit PDF", description: "Add text, images and shapes to a PDF.", category: "edit", kind: "pdf", icon: "PenTool", accept: "application/pdf" },
-  { slug: "pdf-forms", label: "PDF Forms", description: "Fill and create interactive form fields.", category: "edit", kind: "pdf", icon: "PenTool", accept: "application/pdf" },
+  { slug: "pdf-forms", label: "PDF Forms", description: "Fill in a PDF form's existing fields.", category: "edit", kind: "pdf", icon: "PenTool", accept: "application/pdf" },
 
   // ---- Security ----
-  { slug: "unlock-pdf", label: "Unlock PDF", description: "Remove a known password from a PDF.", category: "security", kind: "pdf", icon: "Unlock", accept: "application/pdf" },
+  { slug: "unlock-pdf", label: "Unlock PDF", description: "Remove a password you know, or print and copy limits.", category: "security", kind: "pdf", icon: "Unlock", accept: "application/pdf" },
   { slug: "protect-pdf", label: "Protect PDF", description: "Encrypt a PDF with a password.", category: "security", kind: "pdf", icon: "Lock", accept: "application/pdf" },
   { slug: "sign-pdf", label: "Sign PDF", description: "Draw, type or upload a signature.", category: "security", kind: "pdf", icon: "Signature", accept: "application/pdf" },
   { slug: "redact-pdf", label: "Redact PDF", description: "Black out and flatten sensitive content.", category: "security", kind: "pdf", icon: "EyeOff", accept: "application/pdf" },

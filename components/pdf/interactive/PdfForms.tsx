@@ -91,13 +91,20 @@ export function PdfForms() {
         // Keep a pristine copy for saving (pdf-lib/pdf.js may detach/consume buffers).
         const saveCopy = raw.slice(0);
 
-        const { PDFDocument } = await import("pdf-lib");
+        const { PDFDocument, PDFTextField, PDFCheckBox, PDFDropdown, PDFRadioGroup, PDFOptionList } = await import("pdf-lib");
         const pdf = await PDFDocument.load(raw);
         const form = pdf.getForm();
         const rawFields = form.getFields();
 
         const models: FormFieldModel[] = rawFields.map((f) => {
-          const ctor = f.constructor.name;
+          // instanceof, not constructor.name: class names are minified in production builds.
+          const ctor =
+            f instanceof PDFTextField ? "PDFTextField"
+            : f instanceof PDFCheckBox ? "PDFCheckBox"
+            : f instanceof PDFDropdown ? "PDFDropdown"
+            : f instanceof PDFRadioGroup ? "PDFRadioGroup"
+            : f instanceof PDFOptionList ? "PDFOptionList"
+            : "unknown";
           const name = f.getName();
           if (ctor === "PDFTextField") {
             const tf = f as unknown as { getText: () => string | undefined };

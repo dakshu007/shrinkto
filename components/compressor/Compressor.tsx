@@ -204,13 +204,27 @@ export function Compressor({
     [processItem],
   );
 
+  // Crop page: photos wait here and open in the editor one after another.
+  const cropQueue = useRef<string[]>([]);
+  const editingRef = useRef<string | null>(null);
+  useEffect(() => {
+    editingRef.current = editingId;
+  }, [editingId]);
+  const openNextCrop = useCallback(() => {
+    const next = cropQueue.current.shift() ?? null;
+    editingRef.current = next;
+    setEditingId(next);
+  }, []);
+
   const addFiles = useCallback(
-    (files: File[]) => {
-      const images = files.filter((f) => f.type.startsWith("image/") || /\.(heic|heif)$/i.test(f.name));
+    async (files: File[]) => {
+      let images = files.filter((f) => f.type.startsWith("image/") || /\.(heic|heif)$/i.test(f.name));
       if (!images.length) {
         setAnnounce("No supported image files found.");
         return;
       }
+      // The crop editor needs a browser-readable image, so convert iPhone HEIC first.
+      if (autoEdit) images = await Promise.all(images.map((f) => normalizeImage(f).catch(() => f)));
       const newItems: CompressItem[] = images.map((file) => ({
         id: `f${++uid}`,
         file,
@@ -221,13 +235,14 @@ export function Compressor({
       setItems((prev) => [...prev, ...newItems]);
       setAnnounce(`Added ${images.length} image${images.length > 1 ? "s" : ""}. Working…`);
       if (autoEdit) {
-        // Crop first, compress after.
-        setEditingId(newItems[0].id);
+        // Crop first, compress after, one photo at a time.
+        cropQueue.current.push(...newItems.map((i) => i.id));
+        if (!editingRef.current) openNextCrop();
         return;
       }
       enqueue(newItems);
     },
-    [enqueue, autoEdit],
+    [enqueue, autoEdit, openNextCrop],
   );
 
   async function trySample() {
@@ -390,7 +405,7 @@ export function Compressor({
   const editingItem = editingId ? items.find((i) => i.id === editingId) ?? null : null;
 
   function applyEdit(id: string, edited: File) {
-    setEditingId(null);
+    openNextCrop();
     const current = items.find((i) => i.id === id);
     if (!current) return;
     URL.revokeObjectURL(current.originalUrl);
@@ -615,7 +630,7 @@ export function Compressor({
           file={editingItem.file}
           onApply={(edited) => applyEdit(editingItem.id, edited)}
           onClose={() => {
-            setEditingId(null);
+            openNextCrop();
             // Crop page: closing the editor without cropping still compresses the photo.
             if (editingItem.status === "queued") enqueue([editingItem]);
           }}

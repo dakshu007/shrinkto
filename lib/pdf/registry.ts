@@ -414,8 +414,8 @@ export const REGISTRY: Record<string, PdfToolDef> = {
     slug: "pdf-to-pdfa",
     accept: PDF_MIME,
     multiple: false,
-    cta: "Convert to PDF/A",
-    note: "Best-effort archival conversion: metadata is normalized and the document re-serialized.",
+    cta: "Clean up and save",
+    note: "Normalizes metadata and re-saves the file. This is not a validated PDF/A conversion; use Word or LibreOffice PDF/A export when a portal requires PDF/A.",
     async process(files) {
       const { PDFDocument } = await getPdfLib();
       const doc = await PDFDocument.load(await files[0].arrayBuffer());
@@ -550,8 +550,12 @@ export const REGISTRY: Record<string, PdfToolDef> = {
     async process(files, opts) {
       const password = String(opts.password ?? "");
       if (!password) throw new Error("Please enter a password.");
+      // Re-save through pdf-lib first: it writes a PDF 1.7 header, so the
+      // encryptor picks 128-bit AES instead of weak RC4 for old or 2.0 files.
+      const { PDFDocument: Plain } = await getPdfLib();
+      const normalized = await (await Plain.load(await files[0].arrayBuffer())).save();
       const { PDFDocument } = await getCantoo();
-      const doc = await PDFDocument.load(await files[0].arrayBuffer());
+      const doc = await PDFDocument.load(normalized);
       // Real encryption: encrypt() must be called BEFORE save() - it installs
       // the /Encrypt dictionary and the writer encrypts every object. Viewers
       // will prompt for the password on open.
