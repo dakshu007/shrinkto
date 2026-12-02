@@ -9,6 +9,7 @@ import {
 } from "@/components/seo/JsonLd";
 import { SITE } from "@/lib/content/seo-map";
 import { relatedTools } from "@/lib/content/tools";
+import { POSTS } from "@/lib/content/blog";
 import type { Guide, QA, Step } from "@/lib/content/tool-content";
 import { MyKavoSpotlight } from "@/components/partners/MyKavoSpotlight";
 import styles from "./ToolPageView.module.css";
@@ -35,6 +36,11 @@ export function ToolPageView({
   children: React.ReactNode;
 }) {
   const related = relatedTools(slug);
+  // Blog posts written for this tool (newest first), minus any the guide already links.
+  const linked = new Set(guide?.guides.map((g) => g.href));
+  const posts = POSTS.filter(
+    (p) => p.relatedTools.includes(slug) && !linked.has(`/blog/${p.slug}`),
+  ).slice(0, 4);
   const url = `${SITE.url}/${slug}`;
 
   return (
@@ -138,6 +144,24 @@ export function ToolPageView({
         <section className={styles.faqSection}>
           <Faq items={faqs} />
         </section>
+
+        {posts.length > 0 && (
+          <section className={styles.related} aria-labelledby="guides-title">
+            <h2 id="guides-title" className={styles.h2}>
+              Guides
+            </h2>
+            <ul className={styles.postList}>
+              {posts.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/blog/${p.slug}`} className={styles.postLink}>
+                    {p.title}
+                  </Link>
+                  <p className={styles.postDesc}>{p.description}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/(image|jpg|jpeg|png|webp|kb|photo|resize|crop|heic|gif)/.test(slug) && (
           <MyKavoSpotlight variant="compact" placement={`tool-${slug}`} />

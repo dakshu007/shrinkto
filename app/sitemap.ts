@@ -6,7 +6,7 @@ import { POSTS } from "@/lib/content/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Date of the last real content change. Bump it when pages change so lastmod stays truthful.
-  const updated = new Date("2026-11-24");
+  const updated = new Date("2026-12-02");
 
   const entries: MetadataRoute.Sitemap = [
     // Homepage
