@@ -12,7 +12,7 @@ export function ExtensionBand() {
     <Reveal variant="scale" className={styles.band}>
       <div className={styles.copy}>
         <p className={styles.kicker}>
-          <ProMark size={22} /> ShrinkTo for Chrome · 3.0
+          <ProMark size={22} /> ShrinkTo for Chrome · 3.1
         </p>
         <h2>Compress any image to an exact size, right from your toolbar.</h2>
         <ul>

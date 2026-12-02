@@ -33,7 +33,7 @@ const CWS_URL = "https://chromewebstore.google.com/detail/shrinkto-pro-image-com
 const PAGE_URL = `${SITE.url}/chrome-extension-shrinkto-pro`;
 const IMG = "/extension/v3";
 const OG = `${SITE.url}${IMG}/og.png`;
-const VERSION = "3.0.0";
+const VERSION = "3.1.0";
 const UPDATED = "2026-11-24";
 
 const DESCRIPTION =
@@ -111,12 +111,12 @@ const FEATURES: Array<{ icon: typeof Check; title: string; text: string; pro?: b
 ];
 
 const NEW_IN_3 = [
-  "A calmer, cleaner design in light and dark mode",
-  "A one-tap size slider, or type any number",
-  "Clear results with the savings for every image",
-  "Before and after view with 2× and 4× zoom",
-  "Studio redesigned as a simple photo gallery",
-  "New ShrinkTo icon in your toolbar",
+  "Paste a copied image or screenshot with Ctrl+V to compress it",
+  "Rotate, flip and black and white for any image",
+  "Print DPI (72 to 300) for forms that ask for it",
+  "Presets for square, portrait, story, wide and profile pictures",
+  "History of your last 20 images, kept on your device",
+  "Pro: images to PDF, signature cleaner and text watermark",
 ];
 
 const COMPARISON: Array<{ label: string; us: string; sites: string; subs: string }> = [
@@ -198,7 +198,7 @@ export default function ChromeExtensionPage() {
           <div className={styles.heroCopy}>
             <a href="#whats-new" className={styles.newPill}>
               <span className={styles.newTag}>New</span>
-              ShrinkTo 3.0 is here
+              ShrinkTo 3.1 is here
               <ArrowRight size={14} aria-hidden />
             </a>
             <h1 className={styles.h1}>
@@ -338,9 +338,9 @@ export default function ChromeExtensionPage() {
       <section id="whats-new" className={styles.band} aria-labelledby="new-title">
         <div className={`container ${styles.newGrid}`}>
           <Reveal>
-            <p className={styles.eyebrow}><Sparkles size={14} aria-hidden /> Version 3.0</p>
-            <h2 id="new-title" className={styles.h2}>What&apos;s new in ShrinkTo 3.0</h2>
-            <p className={styles.sub}>A complete redesign. Everything you relied on still works the same, and existing Pro licenses carry over.</p>
+            <p className={styles.eyebrow}><Sparkles size={14} aria-hidden /> Version 3.1</p>
+            <h2 id="new-title" className={styles.h2}>What&apos;s new in ShrinkTo 3.1</h2>
+            <p className={styles.sub}>New tools on top of the 3.0 redesign. Everything you relied on still works the same, and existing Pro licenses carry over.</p>
           </Reveal>
           <ul className={styles.newList}>
             {NEW_IN_3.map((x) => (
@@ -405,7 +405,7 @@ export default function ChromeExtensionPage() {
             <h3><Crown size={18} aria-hidden /> Pro · lifetime</h3>
             <p className={styles.price}>$4.99 <span>one-time</span></p>
             <ul>
-              {["Unlimited images", "Batch ZIP downloads", "Screenshot and shrink any tab", "Right-click auto-save to Downloads", "Custom file names like {name}-{kb}kb", "3 browsers, every future update"].map((x) => (
+              {["Unlimited images", "Batch ZIP downloads", "Screenshot and shrink any tab", "Right-click auto-save to Downloads", "Custom file names like {name}-{kb}kb", "Images to PDF, signature cleaner, watermark", "3 browsers, every future update"].map((x) => (
                 <li key={x}><Check size={17} strokeWidth={2.6} aria-hidden /> {x}</li>
               ))}
             </ul>
