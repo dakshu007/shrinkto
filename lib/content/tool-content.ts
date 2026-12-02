@@ -3,6 +3,8 @@
 
 import type { Tool } from "./tools";
 import type { LandingPage } from "./seo-map";
+import { LANDING_PAGES } from "./seo-map";
+import { IMAGE_SIZE_GUIDES, PDF_SIZE_GUIDES, sharpDimensions } from "./size-guides";
 
 export interface QA {
   q: string;
@@ -12,10 +14,25 @@ export interface Step {
   name: string;
   text: string;
 }
+export interface Link {
+  href: string;
+  label: string;
+}
+/** Page-specific guidance shown under the steps (exact-size pages). */
+export interface Guide {
+  title: string;
+  usedForTitle: string;
+  usedFor: string[];
+  tips: string[];
+  dims?: { landscape: string; portrait: string };
+  guides: Link[];
+  otherSizes: Link[];
+}
 export interface ToolContent {
   answer: string;
   steps: Step[];
   faqs: QA[];
+  guide?: Guide;
 }
 
 const PRIVACY_FAQS: QA[] = [
@@ -106,22 +123,65 @@ function getGenericContent(tool: Tool): ToolContent {
   };
 }
 
+const sizeLabelOf = (kb: number) => (kb >= 1024 ? `${kb / 1024} MB` : `${kb} KB`);
+
 export function getLandingContent(landing: LandingPage): ToolContent {
   const kb = landing.targetKb;
-  const sizeLabel = kb ? (kb >= 1024 ? `${kb / 1024} MB` : `${kb} KB`) : "your target size";
+  const sizeLabel = kb ? sizeLabelOf(kb) : "your target size";
+  const isSizePage = !!kb && /^compress-(image|pdf)-to-/.test(landing.slug);
+  const sg = isSizePage ? (landing.kind === "pdf" ? PDF_SIZE_GUIDES : IMAGE_SIZE_GUIDES)[kb!] : undefined;
+  const dims = sg && landing.kind === "image" ? sharpDimensions(kb!) : undefined;
+
+  const faqs: QA[] = [
+    {
+      q: `How do I ${landing.h1.toLowerCase()}?`,
+      a: `Drop your ${landing.kind === "pdf" ? "PDF" : "image"} into the box on this page. ShrinkTo automatically adjusts quality${landing.kind === "image" ? " (and dimensions if needed)" : ""} to land at ${sizeLabel} on the first try, then you download it.`,
+    },
+  ];
+  if (dims) {
+    faqs.push({
+      q: `What dimensions should a ${sizeLabel} image be?`,
+      a: `As a rule of thumb, a photo stays sharp at ${sizeLabel} up to about ${dims.landscape} pixels (landscape) or ${dims.portrait} pixels (portrait). Bigger dimensions force more blur, so ShrinkTo scales the photo down when it has to.`,
+    });
+  }
+  if (sg) faqs.push(...sg.faqs);
+  faqs.push(
+    {
+      q: landing.kind === "pdf" ? "Will the PDF lose quality?" : "Will the image lose quality?",
+      a:
+        landing.kind === "pdf"
+          ? "Text and vector content stay crisp. Images inside the PDF are recompressed just enough to reach the target, so scanned pages may soften slightly at very small sizes."
+          : "ShrinkTo keeps quality as high as possible for your target by tuning the encoder precisely, and only downscales if the size can't be reached otherwise. For most photos the difference is invisible.",
+    },
+    ...PRIVACY_FAQS,
+  );
+
+  let guide: Guide | undefined;
+  if (sg) {
+    const siblings = LANDING_PAGES.filter(
+      (l) => l.kind === landing.kind && l.slug !== landing.slug && /^compress-(image|pdf)-to-/.test(l.slug),
+    ).sort((a, b) => (a.targetKb ?? 0) - (b.targetKb ?? 0));
+    guide = {
+      title: `${landing.kind === "pdf" ? "Compressing a PDF" : "Compressing an image"} to ${sizeLabel}: what to know`,
+      usedForTitle: `Where ${sizeLabel} ${landing.kind === "pdf" ? "PDFs are" : "images are"} usually required`,
+      usedFor: sg.usedFor,
+      tips: sg.tips,
+      dims,
+      guides: [
+        ...sg.guides.map((g) => ({ href: `/blog/${g.slug}`, label: g.label })),
+        { href: "/chrome-extension-shrinkto-pro", label: "Do it with one right-click: ShrinkTo for Chrome" },
+      ],
+      otherSizes: siblings.map((l) => ({
+        href: `/${l.slug}`,
+        label: `${landing.kind === "pdf" ? "PDF to" : "Image to"} ${sizeLabelOf(l.targetKb!)}`,
+      })),
+    };
+  }
+
   return {
-    answer: `To ${landing.h1.toLowerCase()}, drop your image below - ShrinkTo hits ${sizeLabel} exactly using a quality binary search, free and entirely in your browser.`,
-    steps: imageSteps(`compresses it to ${sizeLabel}`),
-    faqs: [
-      {
-        q: `How do I ${landing.h1.toLowerCase()}?`,
-        a: `Drop your image into the box on this page. ShrinkTo automatically adjusts quality (and dimensions if needed) to land at ${sizeLabel} on the first try, then you download it.`,
-      },
-      {
-        q: "Will the image lose quality?",
-        a: "ShrinkTo keeps quality as high as possible for your target by tuning the encoder precisely, and only downscales if the size can't be reached otherwise. For most photos the difference is invisible.",
-      },
-      ...PRIVACY_FAQS,
-    ],
+    answer: `To ${landing.h1.toLowerCase()}, drop your ${landing.kind === "pdf" ? "PDF" : "image"} below - ShrinkTo hits ${sizeLabel} ${landing.kind === "pdf" ? "or close to it" : "exactly"} using a quality binary search, free and entirely in your browser.`,
+    steps: landing.kind === "pdf" ? pdfSteps(`compresses it to about ${sizeLabel}`) : imageSteps(`compresses it to ${sizeLabel}`),
+    faqs,
+    guide,
   };
 }

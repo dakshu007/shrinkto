@@ -9,7 +9,7 @@ import {
 } from "@/components/seo/JsonLd";
 import { SITE } from "@/lib/content/seo-map";
 import { relatedTools } from "@/lib/content/tools";
-import type { QA, Step } from "@/lib/content/tool-content";
+import type { Guide, QA, Step } from "@/lib/content/tool-content";
 import { MyKavoSpotlight } from "@/components/partners/MyKavoSpotlight";
 import styles from "./ToolPageView.module.css";
 
@@ -19,6 +19,7 @@ export function ToolPageView({
   answer,
   steps,
   faqs,
+  guide,
   description,
   accentVar = "--color-primary",
   children,
@@ -28,6 +29,7 @@ export function ToolPageView({
   answer: string;
   steps: Step[];
   faqs: QA[];
+  guide?: Guide;
   description: string;
   accentVar?: string;
   children: React.ReactNode;
@@ -78,6 +80,60 @@ export function ToolPageView({
             ))}
           </ol>
         </section>
+
+        {guide && (
+          <section className={styles.guide} aria-labelledby="guide-title">
+            <h2 id="guide-title" className={styles.h2}>
+              {guide.title}
+            </h2>
+            <div className={styles.guideGrid}>
+              <div>
+                <h3 className={styles.h3}>{guide.usedForTitle}</h3>
+                <ul className={styles.guideList}>
+                  {guide.usedFor.map((u) => (
+                    <li key={u}>{u}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className={styles.h3}>Tips for the best result</h3>
+                <ul className={styles.guideList}>
+                  {guide.tips.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            {guide.dims && (
+              <p className={styles.guideDims}>
+                Rule of thumb: a photo stays sharp at this size up to about <b>{guide.dims.landscape}</b> pixels
+                (landscape) or <b>{guide.dims.portrait}</b> pixels (portrait).
+              </p>
+            )}
+            <div className={styles.guideLinks}>
+              <div>
+                <h3 className={styles.h3}>Step-by-step guides</h3>
+                <ul className={styles.linkList}>
+                  {guide.guides.map((g) => (
+                    <li key={g.href}>
+                      <Link href={g.href}>{g.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className={styles.h3}>Other sizes</h3>
+                <div className={styles.sizeChips}>
+                  {guide.otherSizes.map((o) => (
+                    <Link key={o.href} href={o.href} className={styles.sizeChip}>
+                      {o.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
 
         <section className={styles.faqSection}>
           <Faq items={faqs} />

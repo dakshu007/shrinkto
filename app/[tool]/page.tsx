@@ -64,6 +64,7 @@ export default async function ToolPage({ params }: Params) {
         answer={content.answer}
         steps={content.steps}
         faqs={content.faqs}
+        guide={content.guide}
         description={seo.description}
         accentVar="--c-image"
       >

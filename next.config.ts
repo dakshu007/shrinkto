@@ -59,6 +59,20 @@ const nextConfig: NextConfig = {
       { source: "/privacy.html", destination: "/privacy", permanent: true },
       { source: "/terms.html", destination: "/terms", permanent: true },
       { source: "/blog.html", destination: "/blog", permanent: true },
+      // Any other legacy .html URL goes to its extension-less route.
+      { source: "/blog/:slug.html", destination: "/blog/:slug", permanent: true },
+      { source: "/:slug.html", destination: "/:slug", permanent: true },
+      // Retired comparison posts, folded into one roundup.
+      {
+        source: "/blog/shrinkto-vs-ilovepdf-2026",
+        destination: "/blog/best-ilovepdf-smallpdf-tinypng-alternatives-2026",
+        permanent: true,
+      },
+      {
+        source: "/blog/pdf24-vs-shrinkto-2026",
+        destination: "/blog/best-ilovepdf-smallpdf-tinypng-alternatives-2026",
+        permanent: true,
+      },
       // Post renamed to match its focus keyword (jpeg vs jpg).
       {
         source: "/blog/jpg-vs-png-vs-webp-vs-avif",
