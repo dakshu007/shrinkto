@@ -70,7 +70,7 @@ const EXPLICIT: Record<string, SeoEntry> = {
   "/merge-pdf": {
     title: "Merge PDF - Combine PDF Files Free, No Upload | ShrinkTo",
     description:
-      "Merge multiple PDFs into one in your browser. Files join in the order you add them. No upload, no signup, unlimited and free.",
+      "Merge multiple PDFs into one in your browser. Set the order with up and down arrows. No upload, no signup, unlimited and free.",
     focusKeyword: "merge pdf",
     secondaryKeywords: ["combine pdf", "merge pdf files", "join pdf", "merge pdf online free", "merge pdf no upload"],
     h1: "Merge PDF",

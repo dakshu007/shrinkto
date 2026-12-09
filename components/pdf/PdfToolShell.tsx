@@ -5,7 +5,7 @@ import { Dropzone } from "@/components/compressor/Dropzone";
 import { Button } from "@/components/ui/Button";
 import { formatBytes } from "@/lib/format";
 import { getPdfTool, type OptionValues, type PdfOutput } from "@/lib/pdf/registry";
-import { Download, FileText, X, Loader2, AlertCircle, CheckCircle2, Sparkles } from "@/components/icons";
+import { Download, FileText, X, Loader2, AlertCircle, CheckCircle2, Sparkles, ChevronDown } from "@/components/icons";
 import styles from "./PdfToolShell.module.css";
 
 export function PdfToolShell({ slug, cta }: { slug: string; cta: string }) {
@@ -47,6 +47,19 @@ export function PdfToolShell({ slug, cta }: { slug: string; cta: string }) {
     setResults([]);
     setStatus("idle");
     setError("");
+  }
+
+  // Merge order = list order, so let people move files up and down.
+  function moveFile(from: number, to: number) {
+    setFiles((prev) => {
+      if (to < 0 || to >= prev.length) return prev;
+      const next = [...prev];
+      const [f] = next.splice(from, 1);
+      next.splice(to, 0, f);
+      return next;
+    });
+    setResults([]);
+    setStatus("idle");
   }
 
   function setOpt(key: string, value: string | number | boolean) {
@@ -118,10 +131,30 @@ export function PdfToolShell({ slug, cta }: { slug: string; cta: string }) {
       {files.length > 0 && (
         <div className={styles.fileList} aria-live="polite">
           {files.map((f, i) => (
-            <div key={i} className={styles.fileRow}>
+            <div key={`${f.name}-${f.size}-${f.lastModified}-${i}`} className={styles.fileRow}>
               <FileText size={18} aria-hidden />
               <span className={styles.fileName}>{f.name}</span>
               <span className={styles.fileSize}>{formatBytes(f.size)}</span>
+              {tool.multiple && files.length > 1 && (
+                <>
+                  <button
+                    className={styles.fileMove}
+                    aria-label={`Move ${f.name} up`}
+                    disabled={i === 0}
+                    onClick={() => moveFile(i, i - 1)}
+                  >
+                    <ChevronDown size={16} aria-hidden style={{ transform: "rotate(180deg)" }} />
+                  </button>
+                  <button
+                    className={styles.fileMove}
+                    aria-label={`Move ${f.name} down`}
+                    disabled={i === files.length - 1}
+                    onClick={() => moveFile(i, i + 1)}
+                  >
+                    <ChevronDown size={16} aria-hidden />
+                  </button>
+                </>
+              )}
               <button
                 className={styles.fileRemove}
                 aria-label={`Remove ${f.name}`}

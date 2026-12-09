@@ -27,7 +27,7 @@ export const post: BlogPost = {
     { type: "p", text: "For most households, students and small offices, these are the PDF jobs that come up week to week. Each has a solid free option." },
     { type: "table", headers: ["Task", "Free option in ShrinkTo", "Notes"], rows: [
       ["Make a PDF smaller for email or a portal", "Compress PDF", "Three quality settings, plus fixed targets like 100, 200 or 500 KB"],
-      ["Combine several PDFs", "[Merge PDF](/merge-pdf)", "Drag files into order before merging"],
+      ["Combine several PDFs", "[Merge PDF](/merge-pdf)", "Set the file order before merging"],
       ["Pull out or remove pages", "Split PDF, Remove pages", "Also extract and reorder pages"],
       ["Turn Word, PowerPoint, Excel or images into PDF", "Word to PDF, JPG to PDF", "Complex layouts may shift; check the result"],
       ["Turn a PDF into Word or images", "PDF to Word, PDF to JPG", "Works best on text-based PDFs, not scans"],

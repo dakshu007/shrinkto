@@ -59,7 +59,7 @@ export const TOOLS: Tool[] = [
   { slug: "watermark-image", label: "Watermark Image", description: "Stamp your name or brand on photos, tiled or in a corner.", category: "image", kind: "image", icon: "Stamp", accept: "image/*" },
 
   // ---- Organize PDF ----
-  { slug: "merge-pdf", label: "Merge PDF", description: "Combine multiple PDFs into one file, in the order you add them.", category: "organize", kind: "pdf", icon: "Combine", accept: "application/pdf" },
+  { slug: "merge-pdf", label: "Merge PDF", description: "Combine multiple PDFs into one file, in the order you choose.", category: "organize", kind: "pdf", icon: "Combine", accept: "application/pdf" },
   { slug: "split-pdf", label: "Split PDF", description: "Split a PDF by page ranges into separate files.", category: "organize", kind: "pdf", icon: "Scissors", accept: "application/pdf" },
   { slug: "remove-pages", label: "Remove Pages", description: "Delete the pages you don't need.", category: "organize", kind: "pdf", icon: "Trash2", accept: "application/pdf" },
   { slug: "extract-pages", label: "Extract Pages", description: "Pull selected pages into a new PDF.", category: "organize", kind: "pdf", icon: "Copy", accept: "application/pdf" },

@@ -3,7 +3,7 @@ import type { ToolGuideMap } from "./tool-guides";
 export const PDF_TOOL_GUIDES: ToolGuideMap = {
   "merge-pdf": {
     about:
-      "Merge PDF joins two or more PDF files into a single document, page for page, in the order you add them. Pages are copied exactly as they are, so text stays selectable and nothing is re-compressed. Bookmarks from the original files are not carried over, and password-protected PDFs need to be unlocked first.",
+      "Merge PDF joins two or more PDF files into a single document, page for page, in the order shown in the file list. Pages are copied exactly as they are, so text stays selectable and nothing is re-compressed. Bookmarks from the original files are not carried over, and password-protected PDFs need to be unlocked first.",
     usedFor: [
       "Combining a cover letter, CV and certificates into one file for a job or college application",
       "Putting scanned pages from several sessions back into one document",
@@ -11,7 +11,7 @@ export const PDF_TOOL_GUIDES: ToolGuideMap = {
       "Joining chapters or monthly statements into a single file for archiving",
     ],
     tips: [
-      "The output follows the order of the file list. If you need a specific order, add the files one at a time, starting with the one that should come first.",
+      "The output follows the order of the file list. Use the up and down arrows next to each file to change it before you merge.",
       "Remove a file from the list with its X button and add it again to move it to the end.",
       "If a file fails to load, it is probably password-protected. Run it through Unlock PDF and then merge.",
       "Merging does not shrink anything. If the combined file is too big to email or upload, run it through Compress PDF afterwards.",
@@ -20,7 +20,7 @@ export const PDF_TOOL_GUIDES: ToolGuideMap = {
     faqs: [
       {
         q: "Can I change the order of the PDFs before merging?",
-        a: "There is no drag-to-reorder. The files are merged in the order they appear in the list, so add them in the order you want, or remove one and add it again to send it to the end.",
+        a: "Yes. Each file has up and down arrows; the files are merged in the order they appear in the list.",
       },
       {
         q: "Will merging reduce the quality of my pages?",

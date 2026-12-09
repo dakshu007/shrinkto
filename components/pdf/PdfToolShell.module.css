@@ -50,6 +50,25 @@
   color: var(--color-text-tertiary);
   cursor: pointer;
 }
+.fileMove {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+.fileMove:hover:not(:disabled) {
+  background: var(--color-bg-subtle);
+  color: var(--color-text);
+}
+.fileMove:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
 .fileRemove:hover {
   background: var(--color-danger-light);
   color: var(--color-danger);
