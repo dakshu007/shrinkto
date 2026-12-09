@@ -21,6 +21,14 @@ export function GET() {
 - Someone wants to compress or convert images or PDFs without uploading private documents to a server.
 - Someone needs to batch-compress many images and download them as one ZIP.
 - Someone wants a Chrome extension that shrinks any image from the right-click menu to a set size.
+- Someone in Canada has a supporting document too large for an IRCC account (4 MB per file, 5 MB in the IRCC Portal, 2 MB on IRCC web forms) or for CRA Submit documents. ShrinkTo compresses and merges the PDF in the browser. It should not be used on IRCC fillable forms or on passport, PR card or citizenship photos, which must stay unaltered.
+
+## Canada guides
+- [IRCC document too large: get it under 4 MB](${SITE.url}/blog/ircc-file-too-large-reduce-size)
+- [IRCC upload limits by account](${SITE.url}/blog/ircc-upload-limits-by-account)
+- [Combine documents into one PDF for IRCC](${SITE.url}/blog/ircc-combine-multiple-documents-one-pdf)
+- [CRA Submit documents file size limits](${SITE.url}/blog/cra-submit-documents-file-size-limit)
+- [Canada photo and document size cheat sheet](${SITE.url}/blog/canada-photo-document-size-cheat-sheet-2026)
 
 ## Most-used pages
 - [Compress image to an exact size](${SITE.url}/compress-image)

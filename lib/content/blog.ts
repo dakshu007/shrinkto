@@ -34,6 +34,16 @@ import { post as convertPdfToJpgOnlineFree2026 } from "./posts/convert-pdf-to-jp
 import { post as compressPdfWithoutWatermark2026 } from "./posts/compress-pdf-without-watermark-2026";
 import { post as smallpdfFreeLimits2026 } from "./posts/smallpdf-free-limits-2026";
 import { post as ilovepdfFreeLimits2026 } from "./posts/ilovepdf-free-limits-2026";
+import { post as caCanadianPassportPhotoOnlineRenewal2026 } from "./posts/canadian-passport-photo-online-renewal-2026";
+import { post as caCanadaPrCardPhotoRequirements } from "./posts/canada-pr-card-photo-requirements";
+import { post as caCanadianCitizenshipPhotoRequirements } from "./posts/canadian-citizenship-photo-requirements";
+import { post as caCanadaVisitorVisaPhotoSize } from "./posts/canada-visitor-visa-photo-size";
+import { post as caCanadaPhotoDocumentSizeCheatSheet2026 } from "./posts/canada-photo-document-size-cheat-sheet-2026";
+import { post as caIrccFileTooLargeReduceSize } from "./posts/ircc-file-too-large-reduce-size";
+import { post as caIrccCombineMultipleDocumentsOnePdf } from "./posts/ircc-combine-multiple-documents-one-pdf";
+import { post as caIrccUploadLimitsByAccount } from "./posts/ircc-upload-limits-by-account";
+import { post as caCraSubmitDocumentsFileSizeLimit } from "./posts/cra-submit-documents-file-size-limit";
+import { post as caIphonePhotosDocumentsForIrccCra } from "./posts/iphone-photos-documents-for-ircc-cra";
 
 export type Block =
   | { type: "p"; text: string }
@@ -736,6 +746,16 @@ const CORE_POSTS: BlogPost[] = [
 
 /** Posts written as one file each in ./posts (newest first). */
 const NEW_POSTS: BlogPost[] = [
+  caCanadianPassportPhotoOnlineRenewal2026,
+  caCanadaPrCardPhotoRequirements,
+  caCanadianCitizenshipPhotoRequirements,
+  caCanadaVisitorVisaPhotoSize,
+  caCanadaPhotoDocumentSizeCheatSheet2026,
+  caIrccFileTooLargeReduceSize,
+  caIrccCombineMultipleDocumentsOnePdf,
+  caIrccUploadLimitsByAccount,
+  caCraSubmitDocumentsFileSizeLimit,
+  caIphonePhotosDocumentsForIrccCra,
   compressImageTo100kb,
   compressImageTo200kb500kb,
   reduceImageSizeInKb,
