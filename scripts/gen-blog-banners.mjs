@@ -51,6 +51,9 @@ const sparkleMark = (cx, cy, r) => {
   return `<path d="M${cx} ${cy - r}C${cx + k} ${cy - m} ${cx + m} ${cy - k} ${cx + r} ${cy}C${cx + m} ${cy + k} ${cx + k} ${cy + m} ${cx} ${cy + r}C${cx - k} ${cy + m} ${cx - m} ${cy + k} ${cx - r} ${cy}C${cx - m} ${cy - k} ${cx - k} ${cy - m} ${cx} ${cy - r}Z" fill="#ffffff"/>`;
 };
 
+// Simple maple leaf (about 64x64) with its top-left at (x,y).
+const mapleLeaf = (x, y, fill) => `<path transform="translate(${x} ${y})" d="M32 2 L37 14 L44 10 L42 26 L54 18 L52 26 L62 28 L54 36 L58 40 L40 44 L42 52 L34 50 L34 62 L30 62 L30 50 L22 52 L24 44 L6 40 L10 36 L2 28 L12 26 L10 18 L22 26 L20 10 L27 14 Z" fill="${fill}"/>`;
+
 function shell(titleLines, stage) {
   const lines = titleLines
     .map((l, i) => `<text x="64" y="${248 + i * 58}" font-family="${FONT}" font-size="46" font-weight="800" fill="${C.white}">${esc(l)}</text>`)
@@ -704,6 +707,74 @@ const POSTS = [
         <text x="200" y="300" font-family="${FONT}" font-size="20" font-weight="700" fill="${C.pale}" text-anchor="middle">free plan · what's included</text>`;
     },
   })),
+  // ---- Canada set (2026-12) ------------------------------------------------------
+  ...[
+    ["canadian-passport-photo-online-renewal-2026", ["Canadian passport", "photo for online", "renewal"], "PASSPORT", "200 KB - 5 MB"],
+    ["canada-pr-card-photo-requirements", ["PR card photo", "requirements", "for Canada"], "PR CARD", "digital + print"],
+    ["canadian-citizenship-photo-requirements", ["Citizenship photo", "requirements", "for Canada"], "CITIZENSHIP", "digital + print"],
+    ["canada-visitor-visa-photo-size", ["Canada visa", "photo size", "explained"], "VISA", "TRV · study · work"],
+  ].map(([slug, title, label, pill]) => ({
+    slug,
+    still: 0.9,
+    title,
+    draw(t) {
+      const p = seg(t, 0.2, 0.7);
+      return `
+        <rect x="104" y="40" width="192" height="250" rx="14" fill="${C.pale}"/>
+        <circle cx="200" cy="130" r="44" fill="${C.sky}"/>
+        <path d="M128 290 C128 206 272 206 272 290 Z" fill="${C.blue}"/>
+        <rect x="104" y="40" width="192" height="250" rx="14" fill="none" stroke="${C.gold}" stroke-width="4" stroke-dasharray="10 8"/>
+        <g transform="translate(272 52) scale(0.9)">${mapleLeaf(0, 0, C.red)}</g>
+        <rect x="96" y="306" width="208" height="40" rx="20" fill="${C.bg2}"/>
+        <text x="200" y="332" font-family="${FONT}" font-size="17" font-weight="800" fill="${C.white}" text-anchor="middle">${label}</text>
+        <rect x="96" y="356" width="208" height="38" rx="19" fill="${C.green}" opacity="${p}"/>
+        <text x="200" y="381" font-family="${FONT}" font-size="16" font-weight="800" fill="#fff" text-anchor="middle" opacity="${p}">${pill}</text>`;
+    },
+  })),
+  ...[
+    ["ircc-file-too-large-reduce-size", ["IRCC file", "too large?", "Fix it fast"], "too large", "fits the limit"],
+    ["ircc-combine-multiple-documents-one-pdf", ["Combine documents", "into one PDF", "for IRCC"], "3 files", "1 PDF"],
+    ["ircc-upload-limits-by-account", ["IRCC upload", "limits by", "account"], "2 MB · 4 MB", "checked"],
+    ["cra-submit-documents-file-size-limit", ["CRA submit", "documents: size", "limits"], "receipts", "uploaded"],
+    ["iphone-photos-documents-for-ircc-cra", ["iPhone photos", "and scans for", "IRCC and CRA"], "HEIC", "JPG · PDF"],
+  ].map(([slug, title, from, to]) => ({
+    slug,
+    still: 0.9,
+    title,
+    draw(t) {
+      const p = seg(t, 0.2, 0.7);
+      const doc = (x, y, fill) => `
+        <rect x="${x}" y="${y}" width="120" height="150" rx="12" fill="${fill}"/>
+        ${[0, 1, 2, 3].map((i) => `<rect x="${x + 18}" y="${y + 30 + i * 24}" width="${[84, 70, 80, 56][i]}" height="9" rx="4.5" fill="${C.sky}"/>`).join("")}`;
+      return `
+        ${doc(60, 70, C.pale)}${doc(78, 86, C.pale)}
+        <rect x="70" y="256" width="120" height="36" rx="18" fill="${C.red}"/>
+        <text x="130" y="280" font-family="${FONT}" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">${from}</text>
+        <path d="M212 170 L244 170 M232 158 L246 170 L232 182" stroke="${C.sky}" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <g opacity="${0.3 + 0.7 * p}">${doc(262, 96, C.white)}
+          <rect x="254" y="262" width="136" height="36" rx="18" fill="${C.green}"/>
+          <text x="322" y="286" font-family="${FONT}" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">${to}</text></g>
+        <g transform="translate(330 40) scale(0.75)">${mapleLeaf(0, 0, C.red)}</g>
+        <text x="225" y="350" font-family="${FONT}" font-size="18" font-weight="700" fill="${C.mute}" text-anchor="middle">in your browser · no upload</text>`;
+    },
+  })),
+  {
+    slug: "canada-photo-document-size-cheat-sheet-2026",
+    still: 0.9,
+    title: ["Canada photo and", "document size", "cheat sheet"],
+    draw(t) {
+      const rows = ["Passport", "PR card", "Citizenship", "Visa", "IRCC upload", "CRA upload"];
+      return `
+        <rect x="60" y="44" width="300" height="320" rx="14" fill="${C.bg2}"/>
+        <g transform="translate(316 40) scale(0.8)">${mapleLeaf(0, 0, C.red)}</g>
+        ${rows.map((r, i) => {
+          const o = seg(t, 0.1 + i * 0.1, 0.3 + i * 0.1);
+          return `<g opacity="${0.25 + 0.75 * o}"><rect x="80" y="${74 + i * 46}" width="260" height="36" rx="8" fill="${i % 2 ? C.bg3 : C.bg}"/>
+          <text x="96" y="${98 + i * 46}" font-family="${FONT}" font-size="16" font-weight="700" fill="${C.pale}">${r}</text>
+          <circle cx="318" cy="${92 + i * 46}" r="9" fill="${C.green}"/></g>`;
+        }).join("")}`;
+    },
+  },
 ];
 
 // ---- render -----------------------------------------------------------------------
