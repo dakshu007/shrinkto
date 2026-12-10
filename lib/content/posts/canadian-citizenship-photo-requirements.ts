@@ -6,7 +6,7 @@ export const post: BlogPost = {
   title: "Citizenship Application Photo Requirements Canada (2026)",
   description:
     "Online citizenship photo: JPG from a commercial photographer, at least 420x540 pixels, about 240 KB and no more than 4 MB, unaltered. Paper: 2 photos, 50x70 mm.",
-  date: "2026-12-09",
+  date: "2026-11-13",
   readMins: 7,
   tags: ["guide", "canada", "ircc", "citizenship", "photo"],
   relatedTools: ["compress-pdf", "jpg-to-pdf", "merge-pdf", "heic-to-jpg"],

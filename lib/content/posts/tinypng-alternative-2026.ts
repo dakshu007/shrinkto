@@ -6,7 +6,7 @@ export const post: BlogPost = {
   title: "TinyPNG Alternative in 2026: When Another Tool Fits Better",
   description:
     "TinyPNG's free web tool handles 20 images per session, up to 5 MB each. What it does well, what Web Pro costs, and when an exact-KB or no-upload tool fits.",
-  date: "2026-12-02",
+  date: "2026-11-07",
   readMins: 7,
   tags: ["comparison", "compression", "privacy"],
   relatedTools: ["compress-image", "resize-image", "convert-image", "heic-to-jpg"],

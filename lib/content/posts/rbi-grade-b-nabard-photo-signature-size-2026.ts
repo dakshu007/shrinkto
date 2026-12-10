@@ -6,7 +6,7 @@ export const post: BlogPost = {
   title: "RBI Grade B and NABARD Photo, Signature and Thumb Size",
   description:
     "RBI Grade B and NABARD Grade A upload specs from official notifications: photo 200x230 px at 20-50 KB, signature 10-20 KB, thumb 20-50 KB, declaration 50-100 KB",
-  date: "2026-12-01",
+  date: "2026-11-05",
   readMins: 8,
   tags: ["guide", "compression"],
   relatedTools: ["exam-photo-resizer", "signature-resizer", "compress-image", "crop-image"],

@@ -65,6 +65,8 @@ export interface BlogPost {
   tags: string[];
   /** Internal links to relevant tools. */
   relatedTools: string[];
+  /** "extension": the post sells ShrinkTo for Chrome, so its top CTA is the extension too. */
+  focus?: "extension";
   body: Block[];
   faqs?: { q: string; a: string }[];
 }
@@ -526,7 +528,7 @@ const CORE_POSTS: BlogPost[] = [
     title: "JPEG vs PNG vs WebP vs AVIF: Which Image Format Should You Use in 2026?",
     description:
       "JPEG vs PNG vs WebP vs AVIF compared: file size, quality, transparency and browser support. Find the best image format for web, email and design in 2026.",
-    date: "2026-07-02",
+    date: "2026-07-06",
     readMins: 10,
     tags: ["formats", "comparison"],
     relatedTools: ["convert-image", "png-to-jpg", "compress-image", "heic-to-jpg"],

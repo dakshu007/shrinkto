@@ -6,7 +6,7 @@ export const post: BlogPost = {
   title: "Smallpdf Free Limits in 2026: What the Free Plan Allows",
   description:
     "What Smallpdf's free plan includes in 2026: daily limits, file size caps, which tools are Pro only, how the trial works, and what to do when you hit the limit.",
-  date: "2026-11-29",
+  date: "2026-11-01",
   readMins: 7,
   tags: ["comparison", "pdf", "guide"],
   relatedTools: ["compress-pdf", "merge-pdf", "pdf-to-word", "jpg-to-pdf"],

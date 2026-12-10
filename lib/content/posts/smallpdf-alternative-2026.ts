@@ -6,7 +6,7 @@ export const post: BlogPost = {
   title: "Smallpdf Alternatives in 2026: Free Options Compared",
   description:
     "Smallpdf's free plan limits daily downloads and keeps Strong Compression and text editing for Pro. Here is what Pro costs and which free alternatives fit best.",
-  date: "2026-11-30",
+  date: "2026-11-03",
   readMins: 7,
   tags: ["comparison", "pdf", "privacy"],
   relatedTools: ["compress-pdf", "merge-pdf", "pdf-to-word", "edit-pdf"],

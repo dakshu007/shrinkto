@@ -6,7 +6,7 @@ export const post: BlogPost = {
   title: "NEET UG 2026 Photo, Signature and Thumb Impression Size",
   description:
     "NEET UG 2026 upload sizes from the NTA bulletin: photo 10-200 KB, signature 10-100 KB, finger and thumb image in JPG, and what the postcard photo is for.",
-  date: "2026-12-02",
+  date: "2026-11-06",
   readMins: 7,
   tags: ["guide", "compression"],
   relatedTools: ["compress-image", "signature-resizer", "increase-image-size-in-kb", "compress-pdf"],

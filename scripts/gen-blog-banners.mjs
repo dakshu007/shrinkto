@@ -775,6 +775,44 @@ const POSTS = [
         }).join("")}`;
     },
   },
+  // ---- Chrome extension set (2026-12) ---------------------------------------------
+  ...[
+    ["save-webp-as-jpg-chrome", ["Save WebP", "as JPG in", "Chrome"], "WebP", "JPG"],
+    ["resize-image-on-chromebook", ["Resize an image", "on a", "Chromebook"], "4032 px", "1200 px"],
+    ["change-image-dpi-to-300", ["Change image", "DPI to 300"], "72 DPI", "300 DPI"],
+    ["remove-location-data-from-photos", ["Remove location", "data from", "photos"], "GPS · EXIF", "removed"],
+    ["bulk-image-compressor-chrome-extension", ["Bulk image", "compressor for", "Chrome"], "40 photos", "all under 100 KB"],
+    ["make-signature-background-white", ["Make a signature", "background", "white"], "grey paper", "pure white"],
+    ["resize-image-for-instagram", ["Resize images", "for Instagram"], "any photo", "1080 x 1350"],
+  ].map(([slug, title, from, to]) => ({
+    slug,
+    still: 0.9,
+    title,
+    draw(t) {
+      const p = seg(t, 0.2, 0.7);
+      return `
+        <rect x="44" y="40" width="332" height="250" rx="14" fill="${C.bg2}"/>
+        <rect x="44" y="40" width="332" height="34" rx="14" fill="${C.bg3}"/>
+        ${[0, 1, 2].map((i) => `<circle cx="${66 + i * 18}" cy="57" r="5" fill="${C.mute}"/>`).join("")}
+        <rect x="128" y="48" width="200" height="18" rx="9" fill="${C.bg}"/>
+        ${sparkleMark(356, 57, 11)}
+        <clipPath id="extL"><rect x="70" y="96" width="130" height="164" rx="10"/></clipPath>
+        <clipPath id="extR"><rect x="262" y="110" width="96" height="136" rx="10"/></clipPath>
+        <g clip-path="url(#extL)"><rect x="70" y="96" width="130" height="164" fill="${C.pale}"/>
+        <circle cx="110" cy="140" r="18" fill="${C.sky}"/>
+        <path d="M70 260 L118 196 L150 232 L172 208 L200 244 L200 260 Z" fill="${C.blue}"/></g>
+        <path d="M214 178 L246 178 M234 166 L248 178 L234 190" stroke="${C.sky}" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <g opacity="${0.3 + 0.7 * p}">
+          <g clip-path="url(#extR)"><rect x="262" y="110" width="96" height="136" fill="${C.white}"/>
+          <circle cx="292" cy="146" r="14" fill="${C.sky}"/>
+          <path d="M262 246 L300 196 L324 224 L340 206 L358 232 L358 246 Z" fill="${C.blue}"/></g></g>
+        <rect x="60" y="310" width="140" height="38" rx="19" fill="${C.red}"/>
+        <text x="130" y="335" font-family="${FONT}" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">${from}</text>
+        <rect x="220" y="310" width="156" height="38" rx="19" fill="${C.green}" opacity="${p}"/>
+        <text x="298" y="335" font-family="${FONT}" font-size="16" font-weight="800" fill="#fff" text-anchor="middle" opacity="${p}">${to}</text>
+        <text x="210" y="384" font-family="${FONT}" font-size="17" font-weight="700" fill="${C.mute}" text-anchor="middle">ShrinkTo for Chrome · on your device</text>`;
+    },
+  })),
 ];
 
 // ---- render -----------------------------------------------------------------------

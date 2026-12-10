@@ -6,7 +6,7 @@ export const post: BlogPost = {
   title: "Free iLovePDF Alternatives: Limits, Premium Cost and Options",
   description:
     "iLovePDF's free plan caps files per task and file size, and Premium is $5/month billed yearly. Here are the exact limits and free alternatives worth trying.",
-  date: "2026-12-01",
+  date: "2026-11-04",
   readMins: 7,
   tags: ["comparison", "pdf", "privacy"],
   relatedTools: ["compress-pdf", "merge-pdf", "pdf-to-word", "word-to-pdf"],

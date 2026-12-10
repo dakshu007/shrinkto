@@ -180,13 +180,20 @@ const EXT_HREF = "/chrome-extension-shrinkto-pro";
  * so their wording is kept; anything missing is filled in from the post's
  * related tools.
  */
-function withThreeCtas(body: Block[], tools: { slug: string; label: string }[]): Block[] {
+function withThreeCtas(
+  body: Block[],
+  tools: { slug: string; label: string }[],
+  focus?: "extension",
+): Block[] {
   const authored = body.filter((b): b is Cta => b.type === "cta");
+  // Extension-focused posts lead with their own extension CTA at the top too.
+  const extAuthored = authored.filter((c) => c.href === EXT_HREF);
   const content = body.filter((b) => b.type !== "cta");
   const primary = tools[0] ?? { slug: "compress-image", label: "Compress Image" };
   const secondary = tools[1] ?? primary;
 
   const top: Cta =
+    (focus === "extension" && extAuthored.length > 1 ? extAuthored[0] : undefined) ??
     authored.find((c) => c.href !== EXT_HREF) ?? {
       type: "cta",
       title: `Try ${primary.label}, free`,
@@ -195,6 +202,7 @@ function withThreeCtas(body: Block[], tools: { slug: string; label: string }[]):
       label: `Open ${primary.label}`,
     };
   const bottom: Cta =
+    (focus === "extension" && extAuthored.length > 1 ? extAuthored[extAuthored.length - 1] : undefined) ??
     authored.find((c) => c.href === EXT_HREF) ?? {
       type: "cta",
       title: "Shrink images from any page with ShrinkTo for Chrome",
@@ -246,6 +254,7 @@ export default async function BlogPostPage({ params }: Params) {
   const body = withThreeCtas(
     post.body,
     related.map((t) => ({ slug: t.slug, label: t.label })),
+    post.focus,
   );
   const firstP = body.findIndex((b) => b.type === "p");
 

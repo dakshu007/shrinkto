@@ -6,7 +6,7 @@ export const post: BlogPost = {
   title: "Canadian Passport Online Renewal Photo Requirements 2026",
   description:
     "Online renewal needs a JPG from a commercial photographer: 3:2 portrait, 1,200x1,800 to 3,000x4,500 pixels, 200 KB to 5 MB, and never altered or resized.",
-  date: "2026-12-09",
+  date: "2026-11-26",
   readMins: 8,
   tags: ["guide", "canada", "passport", "photo"],
   relatedTools: ["compress-pdf", "merge-pdf", "jpg-to-pdf", "heic-to-jpg"],

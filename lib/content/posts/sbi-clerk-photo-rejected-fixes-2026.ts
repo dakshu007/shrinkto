@@ -6,7 +6,7 @@ export const post: BlogPost = {
   title: "SBI Clerk Photo or Signature Rejected? Causes and Fixes",
   description:
     "Why SBI Clerk (Junior Associate) photo, signature, thumb and declaration uploads fail, and how to fix each one, using the specs from SBI's 2026 notification.",
-  date: "2026-11-30",
+  date: "2026-11-02",
   readMins: 8,
   tags: ["guide", "compression"],
   relatedTools: ["exam-photo-resizer", "signature-resizer", "increase-image-size-in-kb", "convert-image"],

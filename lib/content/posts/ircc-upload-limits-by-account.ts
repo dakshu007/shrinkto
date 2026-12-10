@@ -6,7 +6,7 @@ export const post: BlogPost = {
   title: "IRCC Upload File Size Limit by Account: 2026 Reference Table",
   description:
     "IRCC upload limits: 4 MB per file in the secure account, PR Portal and citizenship application, 5 MB in the IRCC Portal, 2 MB on web forms. Formats for each.",
-  date: "2026-12-09",
+  date: "2026-11-09",
   readMins: 6,
   tags: ["guide", "canada", "ircc", "reference", "pdf"],
   relatedTools: ["compress-pdf", "merge-pdf", "compress-image", "heic-to-jpg", "jpg-to-pdf"],

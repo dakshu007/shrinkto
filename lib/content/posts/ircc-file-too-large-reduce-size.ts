@@ -6,7 +6,7 @@ export const post: BlogPost = {
   title: "IRCC Document Too Large to Upload? How to Get It Under 4 MB",
   description:
     "IRCC caps uploads at 4 MB per file in most accounts, 5 MB in the IRCC Portal and 2 MB on its web forms. Scan at 150 DPI in greyscale, then compress to fit.",
-  date: "2026-12-09",
+  date: "2026-11-08",
   readMins: 8,
   tags: ["guide", "canada", "ircc", "pdf", "compression"],
   relatedTools: ["compress-pdf", "compress-image", "merge-pdf", "jpg-to-pdf", "remove-pages"],

@@ -6,7 +6,7 @@ export const post: BlogPost = {
   title: "Combine Multiple Documents Into One PDF for IRCC: Step by Step",
   description:
     "IRCC takes one file per upload field and saves only the last one you add. Merge your pages into one PDF and keep it under 4 MB, or 5 MB in the IRCC Portal.",
-  date: "2026-12-09",
+  date: "2026-11-10",
   readMins: 6,
   tags: ["guide", "canada", "ircc", "pdf", "merge"],
   relatedTools: ["merge-pdf", "jpg-to-pdf", "compress-pdf", "organize-pdf", "remove-pages"],

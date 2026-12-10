@@ -6,7 +6,7 @@ export const post: BlogPost = {
   title: "PR Card Photo Requirements: Online and Paper Specs (2026)",
   description:
     "PR card photo for online applications: 715x1000 to 2000x2800 pixels, 4 MB or less, JPG, under 12 months, unaltered. Plus paper specs and the photo-back file.",
-  date: "2026-12-09",
+  date: "2026-11-25",
   readMins: 7,
   tags: ["guide", "canada", "ircc", "pr-card", "photo"],
   relatedTools: ["jpg-to-pdf", "compress-pdf", "merge-pdf", "heic-to-jpg", "scan-to-pdf"],

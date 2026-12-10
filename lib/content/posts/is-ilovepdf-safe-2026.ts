@@ -6,7 +6,7 @@ export const post: BlogPost = {
   title: "Is iLovePDF Safe? What Its Security Page Says (2026)",
   description:
     "iLovePDF says files are encrypted, deleted within 2 hours, never used to train AI, and it is ISO/IEC 27001:2022 certified. What that means for your documents.",
-  date: "2026-11-27",
+  date: "2026-10-28",
   readMins: 7,
   tags: ["privacy", "pdf", "comparison"],
   relatedTools: ["compress-pdf", "merge-pdf", "protect-pdf", "redact-pdf"],

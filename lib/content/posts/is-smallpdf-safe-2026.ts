@@ -6,7 +6,7 @@ export const post: BlogPost = {
   title: "Is Smallpdf Safe? What Its Security Pages Say (2026)",
   description:
     "Smallpdf says it uses TLS encryption, deletes files after one hour, is ISO 27001 certified and GDPR compliant. What that means, and when local tools fit better.",
-  date: "2026-11-28",
+  date: "2026-10-29",
   readMins: 7,
   tags: ["privacy", "pdf", "comparison"],
   relatedTools: ["compress-pdf", "merge-pdf", "protect-pdf", "redact-pdf"],

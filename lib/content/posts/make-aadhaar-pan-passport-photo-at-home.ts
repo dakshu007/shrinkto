@@ -6,7 +6,7 @@ export const post: BlogPost = {
   title: "Make a PAN, Passport or ID Photo at Home (and When You Can't)",
   description:
     "How to take a compliant ID photo at home for PAN (Protean and UTIITSL) and other forms, plus why Aadhaar and Passport Seva Kendra photos are captured in person.",
-  date: "2026-11-28",
+  date: "2026-10-30",
   readMins: 8,
   tags: ["guide", "compression"],
   relatedTools: ["crop-image", "resize-image", "compress-image-to-20kb", "heic-to-jpg"],

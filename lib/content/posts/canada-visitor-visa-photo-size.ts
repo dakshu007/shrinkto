@@ -6,7 +6,7 @@ export const post: BlogPost = {
   title: "Canada Visa Photo Size: TRV and Study Permit Specs (2026)",
   description:
     "Canada visa photo size: at least 35x45 mm, head 31-36 mm, taken within 6 months. Online applicants usually give a photo at biometrics. Plus KB rules and limits.",
-  date: "2026-12-09",
+  date: "2026-11-14",
   readMins: 7,
   tags: ["guide", "canada", "ircc", "visa", "photo"],
   relatedTools: ["compress-pdf", "merge-pdf", "scan-to-pdf", "jpg-to-pdf", "heic-to-jpg"],

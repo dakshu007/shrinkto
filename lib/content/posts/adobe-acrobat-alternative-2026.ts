@@ -6,7 +6,7 @@ export const post: BlogPost = {
   title: "Free Adobe Acrobat Alternatives for Everyday PDF Tasks (2026)",
   description:
     "Acrobat Standard is US$14.99/month on an annual plan. Free tools often handle compressing, merging, splitting, converting and signing. When Acrobat is worth it.",
-  date: "2026-11-29",
+  date: "2026-10-31",
   readMins: 7,
   tags: ["comparison", "pdf"],
   relatedTools: ["compress-pdf", "merge-pdf", "split-pdf", "sign-pdf"],

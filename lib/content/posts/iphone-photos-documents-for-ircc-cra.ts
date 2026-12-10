@@ -6,7 +6,7 @@ export const post: BlogPost = {
   title: "Upload iPhone Photos to IRCC or CRA: Fix HEIC Not Accepted",
   description:
     "IRCC and CRA don't list HEIC, the iPhone's default photo format. Convert to JPG or scan to PDF, then keep each file under 4 MB for IRCC's secure account.",
-  date: "2026-12-09",
+  date: "2026-11-12",
   readMins: 7,
   tags: ["guide", "canada", "iphone", "heic", "ircc", "cra"],
   relatedTools: ["heic-to-jpg", "jpg-to-pdf", "merge-pdf", "compress-pdf", "scan-to-pdf"],

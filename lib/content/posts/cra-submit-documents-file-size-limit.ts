@@ -6,7 +6,7 @@ export const post: BlogPost = {
   title: "CRA Submit Documents File Size Limit: Formats, MB and Fixes",
   description:
     "CRA's Submit documents service allows 500 MB in total for most programs, but its review page still says 150 MB and 10 files per session. Formats and fixes.",
-  date: "2026-12-09",
+  date: "2026-11-11",
   readMins: 6,
   tags: ["guide", "canada", "cra", "tax", "pdf"],
   relatedTools: ["compress-pdf", "jpg-to-pdf", "merge-pdf", "png-to-jpg", "scan-to-pdf"],
