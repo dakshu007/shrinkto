@@ -190,7 +190,8 @@ function withThreeCtas(
   const extAuthored = authored.filter((c) => c.href === EXT_HREF);
   const content = body.filter((b) => b.type !== "cta");
   const primary = tools[0] ?? { slug: "compress-image", label: "Compress Image" };
-  const secondary = tools[1] ?? primary;
+  // Extension posts use the top slot for the extension, so the middle CTA gets the best web tool.
+  const secondary = focus === "extension" ? primary : tools[1] ?? primary;
 
   const top: Cta =
     (focus === "extension" && extAuthored.length > 1 ? extAuthored[0] : undefined) ??
@@ -213,7 +214,12 @@ function withThreeCtas(
   const middle: Cta = {
     type: "cta",
     variant: "inline",
-    title: secondary.slug === primary.slug ? "Ready to try it?" : `Try ${secondary.label}, free`,
+    title:
+      focus === "extension"
+        ? `No install? Try ${primary.label} on the web, free`
+        : secondary.slug === primary.slug
+          ? "Ready to try it?"
+          : `Try ${secondary.label}, free`,
     text: "Free, private and done in seconds. Your files never leave your device.",
     href: `/${secondary.slug}`,
     label: secondary.slug === primary.slug ? `Open ${primary.label}` : `Open ${secondary.label}`,

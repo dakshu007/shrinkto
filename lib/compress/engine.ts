@@ -288,6 +288,48 @@ function pngColorsForQuality(q: number): number | null {
   return 32;
 }
 
+/**
+ * True when the file carries metadata that can identify the person or place:
+ * EXIF/XMP/IPTC or comments (JPEG), eXIf or text chunks (PNG), EXIF/XMP (WebP).
+ * AVIF is treated as private because its metadata boxes aren't scanned here.
+ * Such files are always re-encoded, never handed back untouched.
+ */
+function hasPrivateMeta(buffer: ArrayBuffer): boolean {
+  const b = new Uint8Array(buffer);
+  if (b[0] === 0xff && b[1] === 0xd8) {
+    let i = 2;
+    while (i + 4 <= b.length && b[i] === 0xff) {
+      const m = b[i + 1];
+      if (m === 0xda || m === 0xd9) return false;
+      if (m === 0xe1 || m === 0xed || m === 0xfe) return true; // Exif/XMP, IPTC, comment
+      i += 2 + ((b[i + 2] << 8) | b[i + 3]);
+    }
+    return false;
+  }
+  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) {
+    let i = 8;
+    while (i + 8 <= b.length) {
+      const len = ((b[i] << 24) | (b[i + 1] << 16) | (b[i + 2] << 8) | b[i + 3]) >>> 0;
+      const type = String.fromCharCode(b[i + 4], b[i + 5], b[i + 6], b[i + 7]);
+      if (type === "eXIf" || type === "tEXt" || type === "iTXt" || type === "zTXt") return true;
+      if (type === "IDAT" || type === "IEND") return false;
+      i += 12 + len;
+    }
+    return false;
+  }
+  if (sniffFormat(buffer) === "webp") {
+    let i = 12;
+    while (i + 8 <= b.length) {
+      const type = String.fromCharCode(b[i], b[i + 1], b[i + 2], b[i + 3]);
+      const len = (b[i + 4] | (b[i + 5] << 8) | (b[i + 6] << 16) | (b[i + 7] << 24)) >>> 0;
+      if (type === "EXIF" || type === "XMP ") return true;
+      i += 8 + len + (len & 1);
+    }
+    return false;
+  }
+  return true;
+}
+
 export async function compressImage(
   buffer: ArrayBuffer,
   options: CompressOptions,
@@ -318,8 +360,9 @@ export async function compressImage(
   if (format === "jpeg") imageData = flattenOntoWhite(imageData);
 
   // A same-format, no-resize run may return the original bytes untouched -
-  // we never hand back a file larger than the one the user gave us.
-  const canPassThrough = inputFormat === format && !resized;
+  // we never hand back a file larger than the one the user gave us. Files with
+  // location or camera data are always re-saved, so the metadata is removed.
+  const canPassThrough = inputFormat === format && !resized && !hasPrivateMeta(buffer);
   const passThrough = (reachedTarget: boolean): CompressResult => ({
     bytes: buffer,
     format,

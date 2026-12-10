@@ -44,6 +44,13 @@ import { post as caIrccCombineMultipleDocumentsOnePdf } from "./posts/ircc-combi
 import { post as caIrccUploadLimitsByAccount } from "./posts/ircc-upload-limits-by-account";
 import { post as caCraSubmitDocumentsFileSizeLimit } from "./posts/cra-submit-documents-file-size-limit";
 import { post as caIphonePhotosDocumentsForIrccCra } from "./posts/iphone-photos-documents-for-ircc-cra";
+import { post as extSaveWebpAsJpgChrome } from "./posts/save-webp-as-jpg-chrome";
+import { post as extResizeImageOnChromebook } from "./posts/resize-image-on-chromebook";
+import { post as extChangeImageDpiTo300 } from "./posts/change-image-dpi-to-300";
+import { post as extRemoveLocationDataFromPhotos } from "./posts/remove-location-data-from-photos";
+import { post as extBulkImageCompressorChromeExtension } from "./posts/bulk-image-compressor-chrome-extension";
+import { post as extMakeSignatureBackgroundWhite } from "./posts/make-signature-background-white";
+import { post as extResizeImageForInstagram } from "./posts/resize-image-for-instagram";
 
 export type Block =
   | { type: "p"; text: string }
@@ -748,6 +755,13 @@ const CORE_POSTS: BlogPost[] = [
 
 /** Posts written as one file each in ./posts (newest first). */
 const NEW_POSTS: BlogPost[] = [
+  extSaveWebpAsJpgChrome,
+  extResizeImageOnChromebook,
+  extChangeImageDpiTo300,
+  extRemoveLocationDataFromPhotos,
+  extBulkImageCompressorChromeExtension,
+  extMakeSignatureBackgroundWhite,
+  extResizeImageForInstagram,
   caCanadianPassportPhotoOnlineRenewal2026,
   caCanadaPrCardPhotoRequirements,
   caCanadianCitizenshipPhotoRequirements,
